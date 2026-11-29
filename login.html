@@ -1,269 +1,887 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login | Smart Hotel</title>
 
-    <title>Login - Smart Hotel</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: Arial, sans-serif;
-        }
+<style>
+:root {
+    --burgundy: #4b1020;
+    --burgundy-dark: #260813;
+    --gold: #d6ad60;
+    --gold-light: #f1d99c;
+    --white: #ffffff;
+    --muted: #777;
+}
 
-        body {
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            background: linear-gradient(135deg, #1e3c72, #2a5298);
-        }
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-        .login-container {
-            width: 380px;
-            background: white;
-            padding: 35px;
-            border-radius: 12px;
-            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
-        }
+body {
+    min-height: 100vh;
+    font-family: 'DM Sans', sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+    overflow-x: hidden;
+    background:
+        radial-gradient(circle at 15% 20%, rgba(214,173,96,.16), transparent 30%),
+        radial-gradient(circle at 85% 80%, rgba(214,173,96,.12), transparent 30%),
+        linear-gradient(135deg, #200610, #4b1020, #2b0914);
+    position: relative;
+}
 
-        .login-container h1 {
-            text-align: center;
-            color: #1e3c72;
-            margin-bottom: 10px;
-        }
+/* Animated background */
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    width: 350px;
+    height: 350px;
+    border: 1px solid rgba(214,173,96,.18);
+    border-radius: 50%;
+    animation: float 12s ease-in-out infinite;
+    pointer-events: none;
+}
 
-        .login-container p {
-            text-align: center;
-            color: #777;
-            margin-bottom: 25px;
-        }
+body::before {
+    top: -120px;
+    left: -100px;
+}
 
-        .input-box {
-            margin-bottom: 18px;
-        }
+body::after {
+    bottom: -150px;
+    right: -100px;
+    animation-delay: 3s;
+}
 
-        .input-box label {
-            display: block;
-            margin-bottom: 7px;
-            font-weight: bold;
-            color: #333;
-        }
+@keyframes float {
+    0%,100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(35px) rotate(20deg); }
+}
 
-        .input-box input {
-            width: 100%;
-            padding: 12px;
-            border: 1px solid #ccc;
-            border-radius: 6px;
-            font-size: 15px;
-            outline: none;
-        }
+/* Preloader */
+#preloader {
+    position: fixed;
+    inset: 0;
+    background: var(--burgundy-dark);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity .6s ease, visibility .6s ease;
+}
 
-        .input-box input:focus {
-            border-color: #1e3c72;
-        }
+#preloader.hide {
+    opacity: 0;
+    visibility: hidden;
+}
 
-        .options {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 20px;
-            font-size: 14px;
-        }
+.loader {
+    width: 48px;
+    height: 48px;
+    border: 3px solid rgba(214,173,96,.2);
+    border-top-color: var(--gold);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
 
-        .options a {
-            text-decoration: none;
-            color: #1e3c72;
-        }
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
 
-        .login-btn {
-            width: 100%;
-            padding: 13px;
-            border: none;
-            border-radius: 6px;
-            background: #1e3c72;
-            color: white;
-            font-size: 16px;
-            font-weight: bold;
-            cursor: pointer;
-        }
+/* Login card */
+.login-container {
+    width: 100%;
+    max-width: 440px;
+    background: rgba(255,255,255,.97);
+    padding: 42px 38px;
+    border-radius: 18px;
+    box-shadow: 0 25px 80px rgba(0,0,0,.4);
+    position: relative;
+    z-index: 2;
+    animation: appear .8s ease;
+}
 
-        .login-btn:hover {
-            background: #16305c;
-        }
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
 
-        .register {
-            text-align: center;
-            margin-top: 20px;
-            color: #555;
-        }
+.hotel-icon {
+    width: 65px;
+    height: 65px;
+    margin: 0 auto 15px;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gold);
+    font-size: 30px;
+    background: #fffaf0;
+}
 
-        .register a {
-            color: #1e3c72;
-            text-decoration: none;
-            font-weight: bold;
-        }
+h1 {
+    font-family: 'Playfair Display', serif;
+    color: var(--burgundy);
+    text-align: center;
+    font-size: 34px;
+    margin-bottom: 7px;
+}
 
-        .back-home {
-            text-align: center;
-            margin-top: 15px;
-        }
+.subtitle {
+    text-align: center;
+    color: #888;
+    font-size: 14px;
+    margin-bottom: 32px;
+}
 
-        .back-home a {
-            text-decoration: none;
-            color: #555;
-            font-size: 14px;
-        }
-    </style>
+.gold-line {
+    width: 55px;
+    height: 3px;
+    background: var(--gold);
+    margin: 12px auto 18px;
+    border-radius: 5px;
+}
+
+/* Form */
+.input-box {
+    margin-bottom: 20px;
+}
+
+.input-box label {
+    display: block;
+    margin-bottom: 8px;
+    color: #3d2630;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.input-box input {
+    width: 100%;
+    padding: 14px 15px;
+    border: 1px solid #e3dce0;
+    border-radius: 8px;
+    font-size: 14px;
+    font-family: inherit;
+    outline: none;
+    background: #fff;
+    transition: .3s;
+}
+
+.input-box input:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(214,173,96,.13);
+}
+
+.password-wrapper {
+    position: relative;
+}
+
+.password-wrapper input {
+    padding-right: 65px;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 13px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: none;
+    color: var(--burgundy);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+/* Options */
+.options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin: 5px 0 25px;
+    font-size: 12px;
+}
+
+.remember {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: #666;
+    cursor: pointer;
+}
+
+.remember input {
+    accent-color: var(--burgundy);
+}
+
+.options a {
+    color: var(--burgundy);
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.options a:hover,
+.register a:hover {
+    color: #a77931;
+}
+
+/* Button */
+.login-btn {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #4b1020, #741d35);
+    color: white;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: .5px;
+    cursor: pointer;
+    transition: .3s;
+    box-shadow: 0 8px 20px rgba(75,16,32,.2);
+}
+
+.login-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 25px rgba(75,16,32,.3);
+    background: linear-gradient(135deg, #741d35, #4b1020);
+}
+
+.login-btn:disabled {
+    opacity: .7;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.register {
+    text-align: center;
+    margin-top: 25px;
+    color: #777;
+    font-size: 13px;
+}
+
+.register a {
+    color: var(--burgundy);
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.back-home {
+    text-align: center;
+    margin-top: 22px;
+}
+
+.back-home a {
+    color: #888;
+    font-size: 13px;
+    text-decoration: none;
+    transition: .3s;
+}
+
+.back-home a:hover {
+    color: var(--burgundy);
+}
+
+.footer-text {
+    text-align: center;
+    margin-top: 25px;
+    font-size: 10px;
+    color: #aaa;
+    letter-spacing: 1px;
+}
+
+/* Error message */
+.message {
+    display: none;
+    padding: 11px;
+    margin-bottom: 18px;
+    border-radius: 7px;
+    font-size: 13px;
+    text-align: center;
+}
+
+.message.error {
+    display: block;
+    color: #9b1c31;
+    background: #fff0f1;
+    border: 1px solid #f3c6cb;
+}
+/* OTP Login Options */
+.login-methods {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.method-btn {
+    width: 100%;
+    padding: 12px 8px;
+    border: 1px solid #d6ad60;
+    border-radius: 8px;
+    background: white;
+    color: #4b1020;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.method-btn.active,
+.method-btn:hover {
+    background: #4b1020;
+    color: white;
+}
+
+#passwordLoginBtn {
+    grid-column: 1 / -1;
+}
+
+.otp-section {
+    display: none;
+}
+
+.otp-section.active {
+    display: block;
+}
+
+.otp-input {
+    letter-spacing: 7px;
+    text-align: center;
+    font-size: 20px !important;
+    font-weight: 700;
+}
+
+.otp-note {
+    color: #777;
+    font-size: 12px;
+    margin: 8px 0 15px;
+    text-align: center;
+}
+
+.secondary-btn {
+    width: 100%;
+    margin-top: 12px;
+    padding: 12px;
+    background: #fffaf0;
+    border: 1px solid #d6ad60;
+    color: #4b1020;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+@media(max-width: 480px) {
+    body {
+        padding: 15px;
+    }
+
+    .login-container {
+        padding: 35px 23px;
+    }
+
+    h1 {
+        font-size: 29px;
+    }
+
+    .options {
+        font-size: 11px;
+    }
+    .message.success {
+    display: block;
+    color: #176b38;
+    background: #edfff3;
+    border: 1px solid #b9e8c8;
+}
+}
+</style>
 </head>
 
 <body>
 
-    <div class="login-container">
+<!-- Preloader -->
+<div id="preloader">
+    <div class="loader"></div>
+</div>
 
-        <h1>Smart Hotel</h1>
-        <p>Login to your account</p>
+<div class="login-container">
 
-        <form action="#" method="post">
+    <div class="hotel-icon">♛</div>
 
-            <div class="input-box">
-                <label for="email">Email / Username</label>
-                <input
-                    type="text"
-                    id="email"
-                    name="email"
-                    placeholder="Enter your email or username"
-                    required>
-            </div>
+    <h1>Smart Hotel</h1>
+    <div class="gold-line"></div>
 
-            <div class="input-box">
-                <label for="password">Password</label>
+    <p class="subtitle">Welcome Back! Login to Your Account</p>
+
+    <div id="message" class="message"></div>
+
+    <form id="loginForm">
+
+        <div class="input-box">
+            <label for="email">EMAIL / USERNAME</label>
+            <input
+                type="text"
+                id="email"
+                name="email"
+                placeholder="Enter your email or username"
+                autocomplete="username"
+                required>
+        </div>
+
+        <div class="input-box">
+            <label for="password">PASSWORD</label>
+
+            <div class="password-wrapper">
                 <input
                     type="password"
                     id="password"
                     name="password"
                     placeholder="Enter your password"
+                    autocomplete="current-password"
                     required>
+
+                <button
+                    type="button"
+                    class="toggle-password"
+                    id="togglePassword">
+                    SHOW
+                </button>
             </div>
-
-            <div class="options">
-
-                <label>
-                    <input type="checkbox" name="remember">
-                    Remember Me
-                </label>
-
-                <a href="#">Forgot Password?</a>
-
-            </div>
-
-            <button type="submit" class="login-btn">
-                Login
-            </button>
-
-        </form>
-
-        <div class="register">
-            Don't have an account?
-            <a href="register.html">Register</a>
         </div>
 
-        <div class="back-home">
-            <a href="index.html">← Back to Home</a>
+        <div class="options">
+
+            <label class="remember">
+                <input type="checkbox" id="remember">
+                Remember Me
+            </label>
+
+            <a href="#" id="forgotPassword">Forgot Password?</a>
+
         </div>
 
+        <button type="submit" class="login-btn" id="loginBtn">
+            LOGIN TO ACCOUNT
+        </button>
+
+    </form>
+    <!-- OTP Login Section -->
+<div class="login-methods">
+    <button type="button" class="method-btn" id="emailOtpBtn">
+        Email OTP
+    </button>
+
+    <button type="button" class="method-btn" id="mobileOtpBtn">
+        Mobile OTP
+    </button>
+</div>
+<!-- <button type="button" class="method-btn" id="passwordLoginBtn">
+    Password
+</button> -->
+
+<div class="otp-section" id="otpSection">
+
+    <div class="input-box">
+        <label id="otpContactLabel">REGISTERED EMAIL</label>
+        <input
+            type="text"
+            id="otpContact"
+            placeholder="Enter registered email or mobile number">
     </div>
 
-    <script>
+    <button type="button" class="login-btn" id="sendOtpBtn">
+        SEND OTP
+    </button>
 
-document.querySelector(".login-container form")
-    .addEventListener("submit", async function(event) {
+    <div id="verifySection" style="display:none; margin-top:20px;">
 
-        event.preventDefault();
+        <div class="input-box">
+            <label>ENTER 6-DIGIT OTP</label>
+            <input
+                type="text"
+                id="otpCode"
+                class="otp-input"
+                maxlength="6"
+                inputmode="numeric"
+                placeholder="000000">
+        </div>
 
-        const login =
-            document.getElementById("email").value.trim();
+        <p class="otp-note" id="otpTimer">
+            OTP is valid for 5 minutes.
+        </p>
 
-        const password =
-            document.getElementById("password").value;
+        <button type="button" class="login-btn" id="verifyOtpBtn">
+            VERIFY OTP
+        </button>
 
+        <button type="button" class="secondary-btn" id="resendOtpBtn">
+            RESEND OTP
+        </button>
+    </div>
+</div>
 
-        if (!login || !password) {
+    <div class="register">
+        Don't have an account?
+        <a href="register.html">Create Account</a>
+    </div>
 
-            alert("Please enter email/username and password.");
+    <div class="back-home">
+        <a href="index.html">← Back to Home</a>
+    </div>
 
+    <div class="footer-text">
+        © 2026 SMART HOTEL. ALL RIGHTS RESERVED.
+    </div>
+
+</div>
+
+<script>
+
+// Preloader
+window.addEventListener("load", function() {
+    setTimeout(function() {
+        document.getElementById("preloader").classList.add("hide");
+    }, 500);
+});
+
+// Show / Hide Password
+document.getElementById("togglePassword").addEventListener("click", function() {
+
+    const password = document.getElementById("password");
+
+    if (password.type === "password") {
+        password.type = "text";
+        this.textContent = "HIDE";
+    } else {
+        password.type = "password";
+        this.textContent = "SHOW";
+    }
+
+});
+
+// Forgot password placeholder
+document.getElementById("forgotPassword").addEventListener("click", function(event) {
+    event.preventDefault();
+    showMessage("Please contact the hotel administrator for password assistance.", "error");
+});
+
+// Message function
+function showMessage(message, type) {
+    const box = document.getElementById("message");
+    box.textContent = message;
+    box.className = "message " + type;
+}
+
+// Login API
+document.getElementById("loginForm").addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const login = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+    const loginBtn = document.getElementById("loginBtn");
+
+    if (!login || !password) {
+        showMessage("Please enter email/username and password.", "error");
+        return;
+    }
+
+    loginBtn.disabled = true;
+    loginBtn.textContent = "PLEASE WAIT...";
+
+    try {
+
+        const response = await fetch("http://localhost:5000/api/login", {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify({
+                login: login,
+                password: password
+            })
+
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            showMessage(result.error || "Login failed. Please check your details.", "error");
             return;
         }
 
+        // Save logged-in user
+        localStorage.setItem(
+            "currentUser",
+            JSON.stringify(result.user)
+        );
 
-        try {
+        alert("Login successful!");
 
-            const response = await fetch(
-                "http://localhost:5000/api/login",
-                {
-                    method: "POST",
+        // Redirect to My Booking
+        window.location.href = "my_booking.html";
 
-                    headers: {
-                        "Content-Type": "application/json"
-                    },
+    } catch (error) {
 
-                    body: JSON.stringify({
-                        login: login,
-                        password: password
-                    })
-                }
-            );
+        console.error("Login error:", error);
 
+        showMessage(
+            "Backend server se connection nahi ho raha. Please start your server.",
+            "error"
+        );
 
-            const result =
-                await response.json();
+    } finally {
 
+        loginBtn.disabled = false;
+        loginBtn.textContent = "LOGIN TO ACCOUNT";
 
-            if (!response.ok) {
+    }
 
-                alert(
-                    result.error ||
-                    "Login failed."
-                );
+});
+// ===============================
+// EMAIL OTP AND MOBILE OTP LOGIN
+// ===============================
 
-                return;
-            }
+let selectedOtpChannel = "";
+let otpExpiryTimer = null;
+let resendTimer = null;
 
+const loginForm = document.getElementById("loginForm");
+const otpSection = document.getElementById("otpSection");
+const otpContact = document.getElementById("otpContact");
+const verifySection = document.getElementById("verifySection");
 
-            // Save logged-in user
-            localStorage.setItem(
-                "currentUser",
-                JSON.stringify(result.user)
-            );
+const emailOtpBtn = document.getElementById("emailOtpBtn");
+const mobileOtpBtn = document.getElementById("mobileOtpBtn");
+const sendOtpBtn = document.getElementById("sendOtpBtn");
+const verifyOtpBtn = document.getElementById("verifyOtpBtn");
+const resendOtpBtn = document.getElementById("resendOtpBtn");
 
+// Select OTP method
+function selectOtpMethod(channel) {
+    selectedOtpChannel = channel;
 
-            alert(
-                "Login successful!"
-            );
+    loginForm.style.display = "none";
+    otpSection.classList.add("active");
+    verifySection.style.display = "none";
 
+    emailOtpBtn.classList.toggle("active", channel === "email");
+    mobileOtpBtn.classList.toggle("active", channel === "mobile");
 
-            // Go to My Booking
-            window.location.href =
-                "my_booking.html";
+    document.getElementById("otpContactLabel").textContent =
+        channel === "email" ? "REGISTERED EMAIL" : "REGISTERED MOBILE NUMBER";
 
-        } catch (error) {
+    otpContact.value = "";
+    document.getElementById("otpCode").value = "";
 
-            console.error(
-                "Login error:",
-                error
-            );
+    otpContact.placeholder =
+        channel === "email"
+            ? "Enter your registered email"
+            : "Enter your registered mobile number";
 
-            alert(
-                "Backend server se connection nahi ho raha."
-            );
+    showMessage("", "");
+}
 
+emailOtpBtn.addEventListener("click", function () {
+    selectOtpMethod("email");
+});
+
+mobileOtpBtn.addEventListener("click", function () {
+    selectOtpMethod("mobile");
+});
+
+// Send OTP
+async function sendOtp() {
+    const login = otpContact.value.trim();
+
+    if (!login) {
+        showMessage("Please enter your registered email or mobile number.", "error");
+        return;
+    }
+
+    if (selectedOtpChannel === "email" &&
+        !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(login)) {
+        showMessage("Please enter a valid email address.", "error");
+        return;
+    }
+
+    if (selectedOtpChannel === "mobile" &&
+        !/^\+?[0-9]{10,15}$/.test(login)) {
+        showMessage("Please enter a valid mobile number with country code if required.", "error");
+        return;
+    }
+
+    sendOtpBtn.disabled = true;
+    sendOtpBtn.textContent = "SENDING OTP...";
+
+    try {
+        const response = await fetch("http://localhost:5000/api/auth/otp/send", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                login: login,
+                channel: selectedOtpChannel
+            })
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            showMessage(result.error || "Unable to send OTP.", "error");
+            return;
         }
 
-    });
+        verifySection.style.display = "block";
+        showMessage(result.message || "OTP sent successfully.", "success");
 
+        startOtpTimer();
+        startResendTimer();
+
+    } catch (error) {
+        console.error("OTP send error:", error);
+        showMessage("Backend server se connection nahi ho raha.", "error");
+    } finally {
+        sendOtpBtn.disabled = false;
+        sendOtpBtn.textContent = "SEND OTP";
+    }
+}
+
+sendOtpBtn.addEventListener("click", sendOtp);
+
+// Verify OTP
+verifyOtpBtn.addEventListener("click", async function () {
+    const login = otpContact.value.trim();
+    const otp = document.getElementById("otpCode").value.trim();
+
+    if (!/^[0-9]{6}$/.test(otp)) {
+        showMessage("Please enter a valid 6-digit OTP.", "error");
+        return;
+    }
+
+    verifyOtpBtn.disabled = true;
+    verifyOtpBtn.textContent = "VERIFYING...";
+
+    try {
+        const response = await fetch("http://localhost:5000/api/auth/otp/verify", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                login: login,
+                channel: selectedOtpChannel,
+                otp: otp
+            })
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            showMessage(result.error || "Invalid or expired OTP.", "error");
+            return;
+        }
+
+        if (!result.user) {
+            showMessage("Login response is incomplete. Please try again.", "error");
+            return;
+        }
+
+        localStorage.setItem("currentUser", JSON.stringify(result.user));
+
+        if (otpExpiryTimer) clearInterval(otpExpiryTimer);
+        if (resendTimer) clearInterval(resendTimer);
+
+        alert("OTP verified! Login successful.");
+        window.location.href = "my_booking.html";
+
+    } catch (error) {
+        console.error("OTP verification error:", error);
+        showMessage("Backend server se connection nahi ho raha.", "error");
+    } finally {
+        verifyOtpBtn.disabled = false;
+        verifyOtpBtn.textContent = "VERIFY OTP";
+    }
+});
+
+// OTP expiry countdown
+function startOtpTimer() {
+    if (otpExpiryTimer) clearInterval(otpExpiryTimer);
+
+    let seconds = 300;
+
+    function updateTimer() {
+        const minutes = Math.floor(seconds / 60);
+        const remainingSeconds = seconds % 60;
+
+        document.getElementById("otpTimer").textContent =
+            "OTP expires in " +
+            minutes + ":" + String(remainingSeconds).padStart(2, "0");
+
+        if (seconds <= 0) {
+            clearInterval(otpExpiryTimer);
+            document.getElementById("otpTimer").textContent =
+                "OTP expired. Please request a new OTP.";
+            return;
+        }
+
+        seconds--;
+    }
+
+    updateTimer();
+    otpExpiryTimer = setInterval(updateTimer, 1000);
+}
+
+// Resend cooldown
+function startResendTimer() {
+    if (resendTimer) clearInterval(resendTimer);
+
+    let seconds = 60;
+    resendOtpBtn.disabled = true;
+
+    function updateResend() {
+        resendOtpBtn.textContent = "RESEND OTP (" + seconds + "s)";
+
+        if (seconds <= 0) {
+            clearInterval(resendTimer);
+            resendOtpBtn.disabled = false;
+            resendOtpBtn.textContent = "RESEND OTP";
+            return;
+        }
+
+        seconds--;
+    }
+
+    updateResend();
+    resendTimer = setInterval(updateResend, 1000);
+}
+
+resendOtpBtn.addEventListener("click", function () {
+    if (!resendOtpBtn.disabled) {
+        sendOtp();
+    }
+});
 </script>
 
 </body>

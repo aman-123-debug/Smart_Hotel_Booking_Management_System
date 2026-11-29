@@ -2,650 +2,840 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Register - Smart Hotel</title>
+<title>Register | Smart Hotel</title>
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: Arial, sans-serif;
-        }
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 
-        body {
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            background: linear-gradient(135deg, #1e3c72, #2a5298);
-            padding: 30px 15px;
-        }
+<style>
+:root {
+    --burgundy: #4b1020;
+    --burgundy-dark: #260813;
+    --gold: #d6ad60;
+    --gold-light: #f1d99c;
+}
 
-        .register-container {
-            width: 420px;
-            max-width: 100%;
-            background: white;
-            padding: 35px;
-            border-radius: 12px;
-            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
-        }
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-        .register-container h1 {
-            text-align: center;
-            color: #1e3c72;
-            margin-bottom: 8px;
-        }
+body {
+    min-height: 100vh;
+    padding: 35px 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'DM Sans', sans-serif;
+    background:
+        radial-gradient(circle at 15% 20%, rgba(214,173,96,.16), transparent 30%),
+        radial-gradient(circle at 85% 80%, rgba(214,173,96,.12), transparent 30%),
+        linear-gradient(135deg, #200610, #4b1020, #2b0914);
+    overflow-x: hidden;
+    position: relative;
+}
 
-        .register-container > p {
-            text-align: center;
-            color: #777;
-            margin-bottom: 25px;
-        }
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    width: 350px;
+    height: 350px;
+    border: 1px solid rgba(214,173,96,.18);
+    border-radius: 50%;
+    animation: float 12s ease-in-out infinite;
+    pointer-events: none;
+}
 
-        .input-box {
-            margin-bottom: 17px;
-        }
+body::before {
+    top: -120px;
+    left: -100px;
+}
 
-        .input-box label {
-            display: block;
-            margin-bottom: 7px;
-            font-weight: bold;
-            color: #333;
-        }
+body::after {
+    bottom: -150px;
+    right: -100px;
+    animation-delay: 3s;
+}
 
-        .input-box input {
-            width: 100%;
-            padding: 12px;
-            border: 1px solid #ccc;
-            border-radius: 6px;
-            font-size: 15px;
-            outline: none;
-        }
+@keyframes float {
+    0%,100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(35px) rotate(20deg); }
+}
 
-        .input-box input:focus {
-            border-color: #1e3c72;
-        }
+/* Preloader */
+#preloader {
+    position: fixed;
+    inset: 0;
+    background: var(--burgundy-dark);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity .6s ease, visibility .6s ease;
+}
 
-        /* Face Recognition Section */
-        .face-section {
-            margin: 22px 0 18px;
-            padding: 18px 12px;
-            background: #f4f7fc;
-            border: 1px solid #d7e0f0;
-            border-radius: 9px;
-            text-align: center;
-        }
+#preloader.hide {
+    opacity: 0;
+    visibility: hidden;
+}
 
-        .face-section h2 {
-            color: #1e3c72;
-            font-size: 20px;
-            margin-bottom: 8px;
-        }
+.loader {
+    width: 48px;
+    height: 48px;
+    border: 3px solid rgba(214,173,96,.2);
+    border-top-color: var(--gold);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
 
-        .face-section p {
-            color: #666;
-            font-size: 13px;
-            line-height: 1.5;
-            margin-bottom: 12px;
-        }
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
 
-        #camera,
-        #facePreview {
-            display: block;
-            width: 100%;
-            max-width: 320px;
-            height: 220px;
-            margin: 12px auto;
-            background: #172b4d;
-            border-radius: 7px;
-            object-fit: cover;
-        }
+/* Registration card */
+.register-container {
+    width: 100%;
+    max-width: 520px;
+    background: rgba(255,255,255,.98);
+    padding: 40px;
+    border-radius: 18px;
+    box-shadow: 0 25px 80px rgba(0,0,0,.4);
+    position: relative;
+    z-index: 2;
+    animation: appear .8s ease;
+}
 
-        #facePreview {
-            display: none;
-        }
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
 
-        .camera-btn {
-            padding: 10px 12px;
-            margin: 4px 2px;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-            font-size: 13px;
-            font-weight: bold;
-        }
+.hotel-icon {
+    width: 62px;
+    height: 62px;
+    margin: 0 auto 14px;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gold);
+    font-size: 29px;
+    background: #fffaf0;
+}
 
-        .start-btn {
-            background: #1e3c72;
-            color: white;
-        }
+h1 {
+    font-family: 'Playfair Display', serif;
+    color: var(--burgundy);
+    text-align: center;
+    font-size: 34px;
+}
 
-        .capture-btn {
-            background: #2a5298;
-            color: white;
-        }
+.gold-line {
+    width: 55px;
+    height: 3px;
+    background: var(--gold);
+    margin: 12px auto 15px;
+    border-radius: 5px;
+}
 
-        .retake-btn {
-            background: #e1e7f0;
-            color: #1e3c72;
-        }
+.subtitle {
+    text-align: center;
+    color: #888;
+    font-size: 14px;
+    margin-bottom: 28px;
+}
 
-        #faceStatus {
-            margin-top: 10px;
-            overflow-wrap: anywhere;
-        }
+/* Inputs */
+.input-box {
+    margin-bottom: 17px;
+}
 
-        .register-btn {
-            width: 100%;
-            padding: 13px;
-            border: none;
-            border-radius: 6px;
-            background: #1e3c72;
-            color: white;
-            font-size: 16px;
-            font-weight: bold;
-            cursor: pointer;
-            margin-top: 5px;
-        }
+.input-box label {
+    display: block;
+    margin-bottom: 8px;
+    color: #3d2630;
+    font-size: 13px;
+    font-weight: 700;
+}
 
-        .register-btn:hover {
-            background: #16305c;
-        }
+.input-box input {
+    width: 100%;
+    padding: 13px 14px;
+    border: 1px solid #e3dce0;
+    border-radius: 8px;
+    font-size: 14px;
+    font-family: inherit;
+    outline: none;
+    transition: .3s;
+    background: #fff;
+}
 
-        .login {
-            text-align: center;
-            margin-top: 20px;
-            color: #555;
-        }
+.input-box input:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(214,173,96,.13);
+}
 
-        .login a {
-            color: #1e3c72;
-            text-decoration: none;
-            font-weight: bold;
-        }
+.password-wrapper {
+    position: relative;
+}
 
-        .back-home {
-            text-align: center;
-            margin-top: 15px;
-        }
+.password-wrapper input {
+    padding-right: 65px;
+}
 
-        .back-home a {
-            text-decoration: none;
-            color: #555;
-            font-size: 14px;
-        }
-    </style>
+.toggle-password {
+    position: absolute;
+    right: 13px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: none;
+    color: var(--burgundy);
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+/* Face recognition */
+.face-section {
+    margin: 25px 0 20px;
+    padding: 23px 16px;
+    background: linear-gradient(145deg, #fffaf0, #f8f1e7);
+    border: 1px solid #ead8b4;
+    border-radius: 13px;
+    text-align: center;
+}
+
+.face-icon {
+    font-size: 27px;
+    margin-bottom: 8px;
+}
+
+.face-section h2 {
+    color: var(--burgundy);
+    font-family: 'Playfair Display', serif;
+    font-size: 23px;
+    margin-bottom: 8px;
+}
+
+.face-section p {
+    color: #777;
+    font-size: 12px;
+    line-height: 1.6;
+    margin-bottom: 12px;
+}
+
+#camera,
+#facePreview {
+    display: block;
+    width: 100%;
+    max-width: 340px;
+    height: 230px;
+    margin: 15px auto;
+    background: #260813;
+    border-radius: 10px;
+    object-fit: cover;
+    border: 2px solid #ead8b4;
+}
+
+#facePreview {
+    display: none;
+}
+
+.camera-btn {
+    padding: 11px 14px;
+    margin: 4px 3px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 700;
+    transition: .3s;
+}
+
+.start-btn {
+    background: var(--burgundy);
+    color: white;
+}
+
+.capture-btn {
+    background: #bd9148;
+    color: white;
+}
+
+.retake-btn {
+    background: #eadfce;
+    color: var(--burgundy);
+}
+
+.camera-btn:hover {
+    transform: translateY(-2px);
+    opacity: .9;
+}
+
+#faceStatus {
+    margin-top: 12px;
+    color: var(--burgundy);
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+/* Register button */
+.register-btn {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #4b1020, #741d35);
+    color: white;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: .5px;
+    cursor: pointer;
+    transition: .3s;
+    box-shadow: 0 8px 20px rgba(75,16,32,.2);
+}
+
+.register-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 25px rgba(75,16,32,.3);
+}
+
+.register-btn:disabled {
+    opacity: .7;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.login {
+    text-align: center;
+    margin-top: 23px;
+    color: #777;
+    font-size: 13px;
+}
+
+.login a {
+    color: var(--burgundy);
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.login a:hover {
+    color: #a77931;
+}
+
+.back-home {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.back-home a {
+    text-decoration: none;
+    color: #888;
+    font-size: 13px;
+}
+
+.back-home a:hover {
+    color: var(--burgundy);
+}
+
+.footer-text {
+    text-align: center;
+    margin-top: 24px;
+    font-size: 10px;
+    color: #aaa;
+    letter-spacing: 1px;
+}
+
+@media(max-width: 550px) {
+    body {
+        padding: 18px 12px;
+    }
+
+    .register-container {
+        padding: 30px 20px;
+    }
+
+    h1 {
+        font-size: 29px;
+    }
+
+    #camera,
+    #facePreview {
+        height: 200px;
+    }
+
+    .camera-btn {
+        padding: 10px;
+        font-size: 11px;
+    }
+}
+</style>
 </head>
 
 <body>
 
-    <div class="register-container">
+<div id="preloader">
+    <div class="loader"></div>
+</div>
 
-        <h1>Smart Hotel</h1>
-        <p>Create your account</p>
+<div class="register-container">
 
-        <form id="registerForm">
+    <div class="hotel-icon">♛</div>
 
-            <!-- Full Name -->
-            <div class="input-box">
-                <label for="name">Full Name</label>
-                <input
-                    type="text"
-                    id="name"
-                    name="name"
-                    placeholder="Enter your full name"
-                    required>
-            </div>
+    <h1>Smart Hotel</h1>
+    <div class="gold-line"></div>
 
-            <!-- Email -->
-            <div class="input-box">
-                <label for="email">Email Address</label>
-                <input
-                    type="email"
-                    id="email"
-                    name="email"
-                    placeholder="Enter your email"
-                    required>
-            </div>
+    <p class="subtitle">Create Your Account & Experience Luxury</p>
 
-            <!-- Phone -->
-            <div class="input-box">
-                <label for="phone">Phone Number</label>
-                <input
-                    type="tel"
-                    id="phone"
-                    name="phone"
-                    placeholder="Enter your phone number"
-                    required>
-            </div>
+    <form id="registerForm">
 
-            <!-- Username -->
-            <div class="input-box">
-                <label for="username">Username</label>
-                <input
-                    type="text"
-                    id="username"
-                    name="username"
-                    placeholder="Create a username"
-                    required>
-            </div>
+        <div class="input-box">
+            <label for="name">FULL NAME</label>
+            <input type="text" id="name" name="name"
+                placeholder="Enter your full name" required>
+        </div>
 
-            <!-- Password -->
-            <div class="input-box">
-                <label for="password">Password</label>
-                <input
-                    type="password"
-                    id="password"
-                    name="password"
+        <div class="input-box">
+            <label for="email">EMAIL ADDRESS</label>
+            <input type="email" id="email" name="email"
+                placeholder="Enter your email" required>
+        </div>
+
+        <div class="input-box">
+            <label for="phone">PHONE NUMBER</label>
+            <input type="tel" id="phone" name="phone"
+                placeholder="Enter your phone number"
+                pattern="[0-9]{10}" maxlength="10"
+                title="Enter a valid 10-digit phone number" required>
+        </div>
+
+        <div class="input-box">
+            <label for="username">USERNAME</label>
+            <input type="text" id="username" name="username"
+                placeholder="Create a username" required>
+        </div>
+
+        <div class="input-box">
+            <label for="password">PASSWORD</label>
+            <div class="password-wrapper">
+                <input type="password" id="password" name="password"
                     placeholder="Create a password"
-                    minlength="8"
-                    required>
+                    minlength="8" required>
+                <button type="button" class="toggle-password"
+                    data-target="password">SHOW</button>
             </div>
+        </div>
 
-            <!-- Confirm Password -->
-            <div class="input-box">
-                <label for="confirm-password">Confirm Password</label>
-                <input
-                    type="password"
-                    id="confirm-password"
+        <div class="input-box">
+            <label for="confirm-password">CONFIRM PASSWORD</label>
+            <div class="password-wrapper">
+                <input type="password" id="confirm-password"
                     name="confirm-password"
                     placeholder="Confirm your password"
-                    minlength="8"
-                    required>
+                    minlength="8" required>
+                <button type="button" class="toggle-password"
+                    data-target="confirm-password">SHOW</button>
             </div>
-
-            <!-- Face Recognition -->
-            <div class="face-section">
-
-                <h2>Face Recognition</h2>
-
-                <p>
-                    Camera access is optional for this preview.
-                    Please allow camera permission if you wish to capture
-                    your face. The image is not saved to the database yet.
-                </p>
-
-                <video id="camera" autoplay playsinline muted></video>
-
-                <canvas id="captureCanvas" hidden></canvas>
-
-                <img
-                    id="facePreview"
-                    alt="Captured face preview">
-
-                <button
-                    type="button"
-                    class="camera-btn start-btn"
-                    id="startCamera">
-                    Start Camera
-                </button>
-
-                <button
-                    type="button"
-                    class="camera-btn capture-btn"
-                    id="captureFace">
-                    Capture Face
-                </button>
-
-                <button
-                    type="button"
-                    class="camera-btn retake-btn"
-                    id="retakeFace">
-                    Retake
-                </button>
-
-                <p id="faceStatus" role="status" aria-live="polite">
-                    Camera not started.
-                </p>
-
-            </div>
-
-            <!-- Register Button -->
-            <button type="submit" class="register-btn">
-                Create Account
-            </button>
-
-        </form>
-
-        <!-- Login Link -->
-        <div class="login">
-            Already have an account?
-            <a href="login.html">Login</a>
         </div>
 
-        <!-- Home Link -->
-        <div class="back-home">
-            <a href="index.html">← Back to Home</a>
+        <!-- Face Recognition -->
+        <div class="face-section">
+
+            <div class="face-icon">📸</div>
+
+            <h2>Face Recognition</h2>
+
+            <p>
+                Register your face securely for hotel check-in verification.
+                Please allow camera permission and look directly at the camera.
+            </p>
+
+            <video id="camera" autoplay playsinline muted></video>
+
+            <canvas id="captureCanvas" hidden></canvas>
+
+            <img id="facePreview" alt="Captured face preview">
+
+            <div>
+                <button type="button" class="camera-btn start-btn"
+                    id="startCamera">START CAMERA</button>
+
+                <button type="button" class="camera-btn capture-btn"
+                    id="captureFace">CAPTURE FACE</button>
+
+                <button type="button" class="camera-btn retake-btn"
+                    id="retakeFace">RETAKE</button>
+            </div>
+
+            <p id="faceStatus" role="status" aria-live="polite">
+                Loading face recognition models...
+            </p>
+
         </div>
 
+        <button type="submit" class="register-btn" id="registerButton">
+            CREATE ACCOUNT
+        </button>
+
+    </form>
+
+    <div class="login">
+        Already have an account?
+        <a href="login.html">Login Here</a>
     </div>
+
+    <div class="back-home">
+        <a href="index.html">← Back to Home</a>
+    </div>
+
+    <div class="footer-text">
+        © 2026 SMART HOTEL. ALL RIGHTS RESERVED.
+    </div>
+
+</div>
+
 <script src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
-    
+
 <script>
-    const camera = document.getElementById("camera");
-    const canvas = document.getElementById("captureCanvas");
-    const preview = document.getElementById("facePreview");
-    const faceStatus = document.getElementById("faceStatus");
-    const registerForm = document.getElementById("registerForm");
 
-    const MODEL_URL ="https://justadudewhohacks.github.io/face-api.js/models";
-
-    let cameraStream = null;
-    let capturedFace = null;
-    let capturedDescriptor = null;
-    let modelsLoaded = false;
-    let submitting = false;
-
-    // Load face recognition models
-    async function loadFaceModels() {
-        try {
-            faceStatus.textContent =
-                "Loading face recognition models. Please wait...";
-
-            await Promise.all([
-                faceapi.nets.tinyFaceDetector.loadFromUri(MODEL_URL),
-                faceapi.nets.faceLandmark68Net.loadFromUri(MODEL_URL),
-                faceapi.nets.faceRecognitionNet.loadFromUri(MODEL_URL)
-            ]);
-
-            modelsLoaded = true;
-
-            faceStatus.textContent =
-                "Face models loaded. Start the camera to continue.";
-
-        } catch (error) {
-            console.error("Model loading error:", error);
-
-            faceStatus.textContent =
-                "Face models could not load. Check your internet connection and reload.";
-        }
-    }
-
-    loadFaceModels();
-
-    // Start camera
-    document.getElementById("startCamera").addEventListener(
-        "click",
-        async function () {
-            try {
-                if (!modelsLoaded) {
-                    faceStatus.textContent =
-                        "Please wait until face models finish loading.";
-                    return;
-                }
-
-                if (!navigator.mediaDevices?.getUserMedia) {
-                    throw new Error("Camera is unavailable in this browser context.");
-                }
-
-                if (cameraStream) {
-                    cameraStream.getTracks().forEach(track => track.stop());
-                }
-
-                cameraStream = await navigator.mediaDevices.getUserMedia({
-                    video: { facingMode: "user" },
-                    audio: false
-                });
-
-                camera.srcObject = cameraStream;
-                await camera.play();
-
-                camera.style.display = "block";
-                preview.style.display = "none";
-
-                capturedFace = null;
-                capturedDescriptor = null;
-
-                faceStatus.textContent =
-                    "Camera ready. Look directly at the camera and capture your face.";
-
-            } catch (error) {
-                console.error("Camera error:", error);
-
-                faceStatus.textContent =
-                    "Camera could not start. Allow camera permission and use localhost or HTTPS.";
-            }
-        }
-    );
-
-    // Capture image and generate a real face descriptor
-    document.getElementById("captureFace").addEventListener(
-        "click",
-        async function () {
-            try {
-                if (!modelsLoaded) {
-                    faceStatus.textContent =
-                        "Face models are still loading.";
-                    return;
-                }
-
-                if (
-                    !cameraStream ||
-                    !camera.videoWidth ||
-                    camera.readyState < 2
-                ) {
-                    faceStatus.textContent =
-                        "Please start the camera first.";
-                    return;
-                }
-
-                faceStatus.textContent =
-                    "Detecting face. Please wait...";
-
-                const detection = await faceapi
-                    .detectSingleFace(
-                        camera,
-                        new faceapi.TinyFaceDetectorOptions()
-                    )
-                    .withFaceLandmarks()
-                    .withFaceDescriptor();
-
-                if (!detection) {
-                    capturedFace = null;
-                    capturedDescriptor = null;
-
-                    faceStatus.textContent =
-                        "No face detected. Improve lighting, face the camera and try again.";
-                    return;
-                }
-
-                canvas.width = camera.videoWidth;
-                canvas.height = camera.videoHeight;
-
-                const context = canvas.getContext("2d");
-
-                context.drawImage(
-                    camera,
-                    0,
-                    0,
-                    canvas.width,
-                    canvas.height
-                );
-
-                capturedFace = canvas.toDataURL("image/jpeg", 0.85);
-
-                // face-api.js generates a 128-number descriptor
-                capturedDescriptor = Array.from(
-                    detection.descriptor
-                );
-
-                preview.src = capturedFace;
-                preview.style.display = "block";
-                camera.style.display = "none";
-
-                faceStatus.textContent =
-                    "Face detected and descriptor generated. You can now create your account.";
-
-            } catch (error) {
-                console.error("Face detection error:", error);
-
-                capturedFace = null;
-                capturedDescriptor = null;
-
-                faceStatus.textContent =
-                    "Face detection failed. Reload the page and try again.";
-            }
-        }
-    );
-
-    // Retake photo
-    document.getElementById("retakeFace").addEventListener(
-        "click",
-        function () {
-            capturedFace = null;
-            capturedDescriptor = null;
-
-            preview.removeAttribute("src");
-            preview.style.display = "none";
-
-            if (cameraStream) {
-                camera.style.display = "block";
-
-                faceStatus.textContent =
-                    "Look at the camera and capture your face again.";
-            } else {
-                faceStatus.textContent =
-                    "Click Start Camera first.";
-            }
-        }
-    );
-
-    // Register account and then save face descriptor
-    registerForm.addEventListener("submit", async function (event) {
-        event.preventDefault();
-
-        if (submitting) return;
-
-        const full_name =
-            document.getElementById("name").value.trim();
-
-        const email =
-            document.getElementById("email").value.trim();
-
-        const phone =
-            document.getElementById("phone").value.trim();
-
-        const username =
-            document.getElementById("username").value.trim();
-
-        const password =
-            document.getElementById("password").value;
-
-        const confirmPassword =
-            document.getElementById("confirm-password").value;
-
-        if (password !== confirmPassword) {
-            alert("Password and Confirm Password do not match.");
-            return;
-        }
-
-        if (!modelsLoaded) {
-            alert("Face recognition models are not ready. Please wait.");
-            return;
-        }
-
-        if (!capturedDescriptor || capturedDescriptor.length !== 128) {
-            alert("Please start the camera and capture your face before registering.");
-            return;
-        }
-
-        submitting = true;
-
-        const submitButton =
-            registerForm.querySelector('button[type="submit"]');
-
-        submitButton.disabled = true;
-        submitButton.textContent = "Registering...";
-
-        try {
-            // Step A: Create the user account
-            const registerResponse = await fetch(
-                "http://localhost:5000/api/register",
-                {
-                    method: "POST",
-                    headers: {
-                        "Content-Type": "application/json"
-                    },
-                    body: JSON.stringify({
-                        full_name,
-                        email,
-                        phone,
-                        username,
-                        password
-                    })
-                }
-            );
-
-            const registerResult = await registerResponse.json();
-
-            if (!registerResponse.ok) {
-                throw new Error(
-                    registerResult.error || "Account registration failed."
-                );
-            }
-
-            // Step B: Save the face descriptor in MySQL
-            const faceResponse = await fetch(
-                "http://localhost:5000/api/face/register",
-                {
-                    method: "POST",
-                    headers: {
-                        "Content-Type": "application/json"
-                    },
-                    body: JSON.stringify({
-                        email,
-                        descriptor: capturedDescriptor
-                    })
-                }
-            );
-
-            const faceResult = await faceResponse.json();
-
-            if (!faceResponse.ok || !faceResult.success) {
-                alert(
-                    "Your account was created, but face registration failed. " +
-                    (faceResult.message || "Please contact the administrator.")
-                );
-                return;
-            }
-
-            alert(
-                "Account created and face descriptor saved successfully!"
-            );
-
-            if (cameraStream) {
-                cameraStream.getTracks().forEach(track => track.stop());
-                cameraStream = null;
-            }
-
-            window.location.href = "login.html";
-
-        } catch (error) {
-            console.error("Registration error:", error);
-
-            alert(
-                error.message ||
-                "Could not connect to the backend. Check that server.js is running."
-            );
-
-        } finally {
-            submitting = false;
-            submitButton.disabled = false;
-            submitButton.textContent = "Create Account";
+// Preloader
+window.addEventListener("load", function() {
+    setTimeout(() => {
+        document.getElementById("preloader").classList.add("hide");
+    }, 500);
+});
+
+// Password show / hide
+document.querySelectorAll(".toggle-password").forEach(button => {
+    button.addEventListener("click", function() {
+        const input = document.getElementById(this.dataset.target);
+
+        if (input.type === "password") {
+            input.type = "text";
+            this.textContent = "HIDE";
+        } else {
+            input.type = "password";
+            this.textContent = "SHOW";
         }
     });
+});
 
-    // Stop camera when leaving the page
-    window.addEventListener("beforeunload", function () {
+// Face recognition elements
+const camera = document.getElementById("camera");
+const canvas = document.getElementById("captureCanvas");
+const preview = document.getElementById("facePreview");
+const faceStatus = document.getElementById("faceStatus");
+const registerForm = document.getElementById("registerForm");
+
+const MODEL_URL =
+    "https://justadudewhohacks.github.io/face-api.js/models";
+
+let cameraStream = null;
+let capturedFace = null;
+let capturedDescriptor = null;
+let modelsLoaded = false;
+let submitting = false;
+
+// Load face models
+async function loadFaceModels() {
+    try {
+        faceStatus.textContent =
+            "Loading face recognition models. Please wait...";
+
+        await Promise.all([
+            faceapi.nets.tinyFaceDetector.loadFromUri(MODEL_URL),
+            faceapi.nets.faceLandmark68Net.loadFromUri(MODEL_URL),
+            faceapi.nets.faceRecognitionNet.loadFromUri(MODEL_URL)
+        ]);
+
+        modelsLoaded = true;
+
+        faceStatus.textContent =
+            "Face models loaded. You can now start the camera.";
+
+    } catch (error) {
+        console.error("Model loading error:", error);
+
+        faceStatus.textContent =
+            "Models could not load. Check internet and reload the page.";
+    }
+}
+
+loadFaceModels();
+
+// Start camera
+document.getElementById("startCamera").addEventListener("click", async function() {
+
+    try {
+        if (!modelsLoaded) {
+            faceStatus.textContent =
+                "Please wait until face models finish loading.";
+            return;
+        }
+
+        if (!navigator.mediaDevices?.getUserMedia) {
+            throw new Error("Camera is not available. Use localhost or HTTPS.");
+        }
+
         if (cameraStream) {
             cameraStream.getTracks().forEach(track => track.stop());
         }
-    });
-</script>
 
+        cameraStream = await navigator.mediaDevices.getUserMedia({
+            video: { facingMode: "user" },
+            audio: false
+        });
+
+        camera.srcObject = cameraStream;
+        await camera.play();
+
+        camera.style.display = "block";
+        preview.style.display = "none";
+
+        capturedFace = null;
+        capturedDescriptor = null;
+
+        faceStatus.textContent =
+            "Camera ready. Look directly at the camera.";
+
+    } catch (error) {
+        console.error("Camera error:", error);
+
+        faceStatus.textContent =
+            "Camera could not start. Allow camera permission and use localhost or HTTPS.";
+    }
+
+});
+
+// Capture face
+document.getElementById("captureFace").addEventListener("click", async function() {
+
+    try {
+        if (!modelsLoaded) {
+            faceStatus.textContent = "Face models are still loading.";
+            return;
+        }
+
+        if (!cameraStream || !camera.videoWidth || camera.readyState < 2) {
+            faceStatus.textContent = "Please start the camera first.";
+            return;
+        }
+
+        faceStatus.textContent = "Detecting your face...";
+
+        const detection = await faceapi
+            .detectSingleFace(
+                camera,
+                new faceapi.TinyFaceDetectorOptions()
+            )
+            .withFaceLandmarks()
+            .withFaceDescriptor();
+
+        if (!detection) {
+            capturedFace = null;
+            capturedDescriptor = null;
+
+            faceStatus.textContent =
+                "No face detected. Improve lighting and try again.";
+            return;
+        }
+
+        canvas.width = camera.videoWidth;
+        canvas.height = camera.videoHeight;
+
+        const context = canvas.getContext("2d");
+
+        context.drawImage(
+            camera, 0, 0, canvas.width, canvas.height
+        );
+
+        capturedFace = canvas.toDataURL("image/jpeg", 0.85);
+
+        capturedDescriptor = Array.from(detection.descriptor);
+
+        preview.src = capturedFace;
+        preview.style.display = "block";
+        camera.style.display = "none";
+
+        faceStatus.textContent =
+            "Face detected successfully! Descriptor generated.";
+
+    } catch (error) {
+        console.error("Face detection error:", error);
+
+        capturedFace = null;
+        capturedDescriptor = null;
+
+        faceStatus.textContent =
+            "Face detection failed. Please try again.";
+    }
+
+});
+
+// Retake
+document.getElementById("retakeFace").addEventListener("click", function() {
+
+    capturedFace = null;
+    capturedDescriptor = null;
+
+    preview.removeAttribute("src");
+    preview.style.display = "none";
+
+    if (cameraStream) {
+        camera.style.display = "block";
+        faceStatus.textContent =
+            "Capture your face again.";
+    } else {
+        faceStatus.textContent =
+            "Please click Start Camera first.";
+    }
+
+});
+
+// Registration
+registerForm.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    if (submitting) return;
+
+    const full_name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const phone = document.getElementById("phone").value.trim();
+    const username = document.getElementById("username").value.trim();
+    const password = document.getElementById("password").value;
+    const confirmPassword =
+        document.getElementById("confirm-password").value;
+
+    if (password.length < 8) {
+        alert("Password must contain at least 8 characters.");
+        return;
+    }
+
+    if (password !== confirmPassword) {
+        alert("Password and Confirm Password do not match.");
+        return;
+    }
+
+    if (!modelsLoaded) {
+        alert("Face recognition models are not ready. Please wait.");
+        return;
+    }
+
+    if (!capturedDescriptor || capturedDescriptor.length !== 128) {
+        alert("Please capture your face before registering.");
+        return;
+    }
+
+    submitting = true;
+
+    const submitButton = document.getElementById("registerButton");
+
+    submitButton.disabled = true;
+    submitButton.textContent = "REGISTERING...";
+
+    try {
+
+        // Step 1: Create account
+        const registerResponse = await fetch(
+            "http://localhost:5000/api/register",
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    full_name,
+                    email,
+                    phone,
+                    username,
+                    password
+                })
+            }
+        );
+
+        const registerResult = await registerResponse.json();
+
+        if (!registerResponse.ok) {
+            throw new Error(
+                registerResult.error || "Account registration failed."
+            );
+        }
+
+        // Step 2: Register face descriptor
+        const faceResponse = await fetch(
+            "http://localhost:5000/api/face/register",
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    email,
+                    descriptor: capturedDescriptor
+                })
+            }
+        );
+
+        const faceResult = await faceResponse.json();
+
+        if (!faceResponse.ok || !faceResult.success) {
+            alert(
+                "Account created, but face registration failed. " +
+                "Please contact the administrator."
+            );
+            return;
+        }
+
+        alert("Account and face registration successful!");
+
+        stopCamera();
+
+        window.location.href = "login.html";
+
+    } catch (error) {
+
+        console.error("Registration error:", error);
+
+        alert(
+            error.message ||
+            "Backend connection failed. Please start server.js."
+        );
+
+    } finally {
+
+        submitting = false;
+        submitButton.disabled = false;
+        submitButton.textContent = "CREATE ACCOUNT";
+
+    }
+
+});
+
+// Stop camera
+function stopCamera() {
+    if (cameraStream) {
+        cameraStream.getTracks().forEach(track => track.stop());
+        cameraStream = null;
+        camera.srcObject = null;
+    }
+}
+
+window.addEventListener("beforeunload", stopCamera);
+
+</script>
 
 </body>
 </html>

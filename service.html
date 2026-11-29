@@ -1,499 +1,647 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Our Services - Hotel</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Services | Smart Hotel</title>
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: Arial, Helvetica, sans-serif;
-        }
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 
-        body {
-            background: #f7f8fa;
-            color: #222;
-        }
+<style>
+:root {
+    --burgundy: #541b2b;
+    --dark: #271017;
+    --gold: #c9a45c;
+    --gold-light: #e8d3a1;
+    --cream: #faf7f2;
+    --white: #ffffff;
+    --text: #33262a;
+    --muted: #776d6d;
+}
 
-        /* Navbar */
-        header {
-            background: #111827;
-            padding: 18px 7%;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-        }
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-        .logo {
-            color: #fff;
-            font-size: 27px;
-            font-weight: bold;
-        }
+html {
+    scroll-behavior: smooth;
+}
 
-        .logo span {
-            color: #f59e0b;
-        }
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+}
 
-        nav {
-            display: flex;
-            gap: 28px;
-        }
+a {
+    text-decoration: none;
+}
 
-        nav a {
-            color: #fff;
-            text-decoration: none;
-            font-size: 15px;
-            transition: 0.3s;
-        }
+/* NAVBAR */
 
-        nav a:hover,
-        nav a.active {
-            color: #f59e0b;
-        }
+header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(39,16,23,.97);
+    backdrop-filter: blur(15px);
+    padding: 17px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 4px 25px rgba(0,0,0,.15);
+}
 
-        /* Hero */
-        .hero {
-            min-height: 430px;
-            background:
-                linear-gradient(rgba(0,0,0,.55), rgba(0,0,0,.55)),
-                url("https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1600&q=80")
-                center/cover;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            color: white;
-            padding: 30px;
-        }
+.logo {
+    font-family: 'Playfair Display', serif;
+    color: white;
+    font-size: 25px;
+    font-weight: 700;
+}
 
-        .hero-content h1 {
-            font-size: 52px;
-            margin-bottom: 15px;
-        }
+.logo span {
+    color: var(--gold);
+}
 
-        .hero-content p {
-            font-size: 19px;
-            max-width: 700px;
-            line-height: 1.7;
-        }
+nav {
+    display: flex;
+    align-items: center;
+    gap: 27px;
+}
 
-        /* Section */
-        .services-section {
-            padding: 70px 7%;
-        }
+nav a {
+    color: #eee2df;
+    font-size: 14px;
+    font-weight: 500;
+    transition: .3s;
+    position: relative;
+}
 
-        .section-title {
-            text-align: center;
-            margin-bottom: 45px;
-        }
+nav a:hover,
+nav a.active {
+    color: var(--gold);
+}
 
-        .section-title h2 {
-            font-size: 38px;
-            color: #111827;
-            margin-bottom: 12px;
-        }
+nav a.active::after {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 2px;
+    background: var(--gold);
+    left: 0;
+    bottom: -8px;
+}
 
-        .section-title p {
-            color: #666;
-            font-size: 16px;
-        }
+/* HERO */
 
-        /* Cards */
-        .services-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 28px;
-        }
+.hero {
+    min-height: 490px;
+    background:
+        linear-gradient(rgba(30,9,17,.55), rgba(30,9,17,.72)),
+        url("https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1800&q=85")
+        center/cover no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    padding: 50px 20px;
+    position: relative;
+}
 
-        .service-card {
-            background: white;
-            border-radius: 14px;
-            padding: 35px 25px;
-            text-align: center;
-            box-shadow: 0 8px 25px rgba(0,0,0,.08);
-            transition: .3s;
-            border: 1px solid #eee;
-        }
+.hero-content {
+    max-width: 850px;
+    animation: fadeUp 1s ease both;
+}
 
-        .service-card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 15px 35px rgba(0,0,0,.14);
-        }
+.hero-label {
+    color: var(--gold-light);
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 22px;
+}
 
-        .icon {
-            width: 75px;
-            height: 75px;
-            margin: auto;
-            border-radius: 50%;
-            background: #fff7e6;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 35px;
-            margin-bottom: 22px;
-        }
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 6vw, 68px);
+    margin-bottom: 20px;
+}
 
-        .service-card h3 {
-            font-size: 22px;
-            margin-bottom: 12px;
-            color: #111827;
-        }
+.hero h1 span {
+    color: var(--gold-light);
+}
 
-        .service-card p {
-            color: #666;
-            line-height: 1.7;
-            font-size: 15px;
-        }
+.hero p {
+    font-size: 17px;
+    line-height: 1.9;
+    color: #eee5e3;
+    max-width: 700px;
+    margin: auto;
+}
 
-        /* Feature Banner */
-        .feature {
-            margin: 20px 7% 70px;
-            background:
-                linear-gradient(rgba(17,24,39,.85), rgba(17,24,39,.85)),
-                url("https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=1600&q=80")
-                center/cover;
-            padding: 70px 40px;
-            border-radius: 18px;
-            text-align: center;
-            color: white;
-        }
+/* SECTION */
 
-        .feature h2 {
-            font-size: 38px;
-            margin-bottom: 15px;
-        }
+.services-section {
+    padding: 90px 7%;
+}
 
-        .feature p {
-            max-width: 750px;
-            margin: auto;
-            line-height: 1.8;
-            color: #ddd;
-        }
+.section-title {
+    text-align: center;
+    margin-bottom: 55px;
+}
 
-        .btn {
-            display: inline-block;
-            margin-top: 25px;
-            padding: 13px 28px;
-            background: #f59e0b;
-            color: white;
-            text-decoration: none;
-            border-radius: 7px;
-            font-weight: bold;
-            transition: .3s;
-        }
+.small-title {
+    color: #a17b3d;
+    letter-spacing: 4px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+}
 
-        .btn:hover {
-            background: #d97706;
-        }
+.section-title h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(30px, 4vw, 43px);
+    color: var(--burgundy);
+    margin-bottom: 14px;
+}
 
-        /* Footer */
-        footer {
-            background: #111827;
-            color: white;
-            padding: 50px 7% 20px;
-        }
+.section-title p {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.8;
+}
 
-        .footer-grid {
-            display: grid;
-            grid-template-columns: 2fr 1fr 1fr 1fr;
-            gap: 35px;
-            margin-bottom: 35px;
-        }
+/* SERVICE CARDS */
 
-        footer h3 {
-            margin-bottom: 18px;
-            color: #f59e0b;
-        }
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+}
 
-        footer p {
-            color: #cbd5e1;
-            line-height: 1.8;
-            font-size: 14px;
-        }
+.service-card {
+    background: var(--white);
+    border: 1px solid #eee5dc;
+    border-radius: 13px;
+    padding: 38px 27px;
+    text-align: center;
+    transition: .4s ease;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(54,27,30,.045);
+    opacity: 0;
+    transform: translateY(25px);
+}
 
-        footer ul {
-            list-style: none;
-        }
+.service-card.show {
+    opacity: 1;
+    transform: translateY(0);
+}
 
-        footer ul li {
-            margin-bottom: 10px;
-        }
+.service-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 3px;
+    width: 0;
+    background: var(--gold);
+    transition: .4s;
+}
 
-        footer ul li a {
-            color: #cbd5e1;
-            text-decoration: none;
-            font-size: 14px;
-        }
+.service-card:hover {
+    transform: translateY(-10px);
+    border-color: var(--gold);
+    box-shadow: 0 18px 40px rgba(84,27,43,.12);
+}
 
-        footer ul li a:hover {
-            color: #f59e0b;
-        }
+.service-card:hover::before {
+    width: 100%;
+}
 
-        .copyright {
-            border-top: 1px solid #374151;
-            padding-top: 20px;
-            text-align: center;
-            color: #9ca3af;
-            font-size: 14px;
-        }
+.icon {
+    width: 82px;
+    height: 82px;
+    margin: 0 auto 23px;
+    border-radius: 50%;
+    background: #f8f0e4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 36px;
+    transition: .4s;
+}
 
-        /* Mobile */
-        @media (max-width: 900px) {
-            .services-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
+.service-card:hover .icon {
+    background: var(--burgundy);
+    transform: rotateY(360deg);
+}
 
-            .footer-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-        }
+.service-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 21px;
+    color: var(--burgundy);
+    margin-bottom: 14px;
+}
 
-        @media (max-width: 600px) {
-            header {
-                flex-direction: column;
-                gap: 15px;
-            }
+.service-card p {
+    color: var(--muted);
+    line-height: 1.8;
+    font-size: 14px;
+}
 
-            nav {
-                gap: 15px;
-                flex-wrap: wrap;
-                justify-content: center;
-            }
+/* FEATURE BANNER */
 
-            .hero {
-                min-height: 350px;
-            }
+.feature {
+    margin: 0 7% 90px;
+    padding: 85px 30px;
+    border-radius: 15px;
+    text-align: center;
+    color: white;
+    background:
+        linear-gradient(rgba(39,16,23,.87), rgba(39,16,23,.88)),
+        url("https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=1600&q=85")
+        center/cover;
+}
 
-            .hero-content h1 {
-                font-size: 38px;
-            }
+.feature .small-title {
+    color: var(--gold-light);
+}
 
-            .hero-content p {
-                font-size: 15px;
-            }
+.feature h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(29px, 4vw, 43px);
+    margin-bottom: 20px;
+}
 
-            .services-section {
-                padding: 50px 5%;
-            }
+.feature p {
+    color: #e4d9d8;
+    line-height: 1.9;
+    max-width: 750px;
+    margin: auto;
+    font-size: 15px;
+}
 
-            .section-title h2 {
-                font-size: 30px;
-            }
+.btn {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 15px 34px;
+    background: var(--gold);
+    color: #28151a;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    transition: .3s;
+}
 
-            .services-grid {
-                grid-template-columns: 1fr;
-            }
+.btn:hover {
+    background: var(--gold-light);
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(201,164,92,.2);
+}
 
-            .feature {
-                margin: 10px 5% 50px;
-                padding: 50px 25px;
-            }
+/* FOOTER */
 
-            .feature h2 {
-                font-size: 29px;
-            }
+footer {
+    background: var(--dark);
+    color: white;
+    padding: 65px 7% 22px;
+}
 
-            .footer-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-    </style>
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1.2fr;
+    gap: 40px;
+    margin-bottom: 45px;
+}
+
+.footer-brand {
+    font-family: 'Playfair Display', serif;
+    color: var(--gold);
+    font-size: 25px;
+    margin-bottom: 18px;
+}
+
+footer h3 {
+    color: var(--gold);
+    font-family: 'Playfair Display', serif;
+    font-size: 19px;
+    margin-bottom: 20px;
+}
+
+footer p {
+    color: #cfc1c3;
+    font-size: 13px;
+    line-height: 1.9;
+    margin-bottom: 9px;
+}
+
+footer ul {
+    list-style: none;
+}
+
+footer ul li {
+    margin-bottom: 13px;
+}
+
+footer ul li a {
+    color: #cfc1c3;
+    font-size: 13px;
+    transition: .3s;
+}
+
+footer ul li a:hover {
+    color: var(--gold);
+    padding-left: 5px;
+}
+
+.copyright {
+    border-top: 1px solid rgba(255,255,255,.13);
+    padding-top: 22px;
+    text-align: center;
+    color: #a99a9d;
+    font-size: 12px;
+}
+
+/* ANIMATION */
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 1000px) {
+    .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 650px) {
+    header {
+        flex-direction: column;
+        gap: 18px;
+        padding: 18px 5%;
+    }
+
+    .logo {
+        font-size: 22px;
+    }
+
+    nav {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 15px 19px;
+    }
+
+    nav a {
+        font-size: 12px;
+    }
+
+    .hero {
+        min-height: 380px;
+    }
+
+    .hero p {
+        font-size: 14px;
+    }
+
+    .services-section {
+        padding: 65px 5%;
+    }
+
+    .services-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .service-card {
+        padding: 32px 23px;
+    }
+
+    .feature {
+        margin: 0 5% 60px;
+        padding: 60px 22px;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+</style>
 </head>
 
 <body>
 
-    <!-- Navbar -->
-    <header>
-        <div class="logo">Smart Hotel Booking<span></span></div>
+<!-- NAVBAR -->
+<header>
+    <a href="index.html" class="logo">Smart Hotel<span>.</span></a>
 
-        <nav>
-            <a href="index.html">Home</a>
-            <a href="rooms.html">Rooms</a>
-            <a href="booking.html">Booking</a>
-            <a href="service.html" class="active">Services</a>
-            <a href="about.html">About</a>
-            <a href="contact.html">Contact</a>
-            
-        </nav>
-    </header>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="rooms.html">Rooms</a>
+        <a href="booking.html">Booking</a>
+        <a href="service.html" class="active">Services</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+</header>
 
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-content">
+        <div class="hero-label">Luxury • Comfort • Hospitality</div>
+        <h1>Our Premium <span>Services</span></h1>
+        <p>
+            Experience exceptional hospitality with thoughtfully designed
+            services that make every moment of your stay comfortable,
+            relaxing and unforgettable.
+        </p>
+    </div>
+</section>
 
-    <!-- Hero -->
-    <section class="hero">
-        <div class="hero-content">
-            <h1>Our Services</h1>
+<!-- SERVICES -->
+<section class="services-section">
+
+    <div class="section-title">
+        <div class="small-title">Experience the Difference</div>
+        <h2>Services & Facilities</h2>
+        <p>Everything you need for a comfortable and memorable stay.</p>
+    </div>
+
+    <div class="services-grid">
+
+        <div class="service-card">
+            <div class="icon">🛎️</div>
+            <h3>24/7 Room Service</h3>
+            <p>Enjoy delicious meals, beverages and other essentials delivered directly to your room at any time.</p>
+        </div>
+
+        <div class="service-card">
+            <div class="icon">🧹</div>
+            <h3>Housekeeping</h3>
+            <p>Our professional housekeeping team keeps your room clean, fresh and comfortable throughout your stay.</p>
+        </div>
+
+        <div class="service-card">
+            <div class="icon">🍽️</div>
+            <h3>Restaurant & Dining</h3>
+            <p>Enjoy a wide variety of delicious dishes prepared by experienced chefs using fresh ingredients.</p>
+        </div>
+
+        <div class="service-card">
+            <div class="icon">🚕</div>
+            <h3>Airport Transfer</h3>
+            <p>Travel comfortably with our convenient airport pickup and drop-off service.</p>
+        </div>
+
+        <div class="service-card">
+            <div class="icon">🧺</div>
+            <h3>Laundry Service</h3>
+            <p>Get your clothes professionally cleaned and delivered back to your room quickly.</p>
+        </div>
+
+        <div class="service-card">
+            <div class="icon">📶</div>
+            <h3>Free Wi-Fi</h3>
+            <p>Stay connected with complimentary Wi-Fi available throughout the hotel.</p>
+        </div>
+
+        <div class="service-card">
+            <div class="icon">🏊</div>
+            <h3>Swimming Pool</h3>
+            <p>Relax and refresh yourself in our clean and beautiful swimming pool area.</p>
+        </div>
+
+        <div class="service-card">
+            <div class="icon">💆</div>
+            <h3>Spa & Wellness</h3>
+            <p>Rejuvenate your body and mind with relaxing spa and wellness facilities.</p>
+        </div>
+
+        <div class="service-card">
+            <div class="icon">🅿️</div>
+            <h3>Free Parking</h3>
+            <p>Secure parking facilities are available for our guests throughout their stay.</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- FEATURE BANNER -->
+<section class="feature">
+    <div class="small-title">Your Comfort Is Our Priority</div>
+    <h2>Everything You Need, All in One Place</h2>
+
+    <p>
+        From comfortable rooms and delicious dining to wellness,
+        transportation and 24/7 assistance, we are committed to
+        providing an exceptional hotel experience.
+    </p>
+
+    <a href="rooms.html" class="btn">EXPLORE OUR ROOMS</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+
+    <div class="footer-grid">
+
+        <div>
+            <div class="footer-brand">Smart Hotel.</div>
             <p>
-                Experience premium hospitality and enjoy a wide range of
-                services designed to make your stay comfortable, relaxing and memorable.
+                Welcome to Smart Hotel, where comfort, luxury and
+                exceptional hospitality come together to create
+                unforgettable experiences.
             </p>
         </div>
-    </section>
 
-
-    <!-- Services -->
-    <section class="services-section">
-
-        <div class="section-title">
-            <h2>What We Offer</h2>
-            <p>Everything you need for a comfortable and enjoyable stay.</p>
+        <div>
+            <h3>Quick Links</h3>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="rooms.html">Rooms</a></li>
+                <li><a href="booking.html">Booking</a></li>
+                <li><a href="about.html">About</a></li>
+            </ul>
         </div>
 
-        <div class="services-grid">
-
-            <div class="service-card">
-                <div class="icon">🛎️</div>
-                <h3>24/7 Room Service</h3>
-                <p>
-                    Enjoy delicious meals, beverages and other essentials
-                    delivered directly to your room at any time.
-                </p>
-            </div>
-
-            <div class="service-card">
-                <div class="icon">🧹</div>
-                <h3>Housekeeping</h3>
-                <p>
-                    Our professional housekeeping team keeps your room
-                    clean, fresh and comfortable throughout your stay.
-                </p>
-            </div>
-
-            <div class="service-card">
-                <div class="icon">🍽️</div>
-                <h3>Restaurant & Dining</h3>
-                <p>
-                    Enjoy a wide variety of delicious dishes prepared by
-                    our experienced chefs using fresh ingredients.
-                </p>
-            </div>
-
-            <div class="service-card">
-                <div class="icon">🚕</div>
-                <h3>Airport Transfer</h3>
-                <p>
-                    Travel comfortably with our convenient airport pickup
-                    and drop-off service.
-                </p>
-            </div>
-
-            <div class="service-card">
-                <div class="icon">🧺</div>
-                <h3>Laundry Service</h3>
-                <p>
-                    Get your clothes professionally cleaned and delivered
-                    back to your room quickly.
-                </p>
-            </div>
-
-            <div class="service-card">
-                <div class="icon">📶</div>
-                <h3>Free Wi-Fi</h3>
-                <p>
-                    Stay connected with high-speed complimentary Wi-Fi
-                    available throughout the hotel.
-                </p>
-            </div>
-
-            <div class="service-card">
-                <div class="icon">🏊</div>
-                <h3>Swimming Pool</h3>
-                <p>
-                    Relax and refresh yourself in our clean and beautiful
-                    swimming pool area.
-                </p>
-            </div>
-
-            <div class="service-card">
-                <div class="icon">💆</div>
-                <h3>Spa & Wellness</h3>
-                <p>
-                    Rejuvenate your body and mind with our relaxing spa
-                    and wellness facilities.
-                </p>
-            </div>
-
-            <div class="service-card">
-                <div class="icon">🅿️</div>
-                <h3>Free Parking</h3>
-                <p>
-                    Secure parking facilities are available for our guests
-                    throughout their stay.
-                </p>
-            </div>
-
-        </div>
-    </section>
-
-
-    <!-- Feature Banner -->
-    <section class="feature">
-        <h2>Everything You Need, All in One Place</h2>
-
-        <p>
-            From comfortable rooms and delicious dining to wellness,
-            transportation and 24/7 assistance, we are committed to
-            providing an exceptional hotel experience.
-        </p>
-
-        <a href="rooms.html" class="btn">Book Your Room</a>
-    </section>
-
-
-    <!-- Footer -->
-    <footer>
-
-        <div class="footer-grid">
-
-            <div>
-                <h3>HotelLux</h3>
-                <p>
-                    Welcome to HotelLux, where comfort, luxury and
-                    exceptional hospitality come together to create
-                    unforgettable experiences.
-                </p>
-            </div>
-
-            <div>
-                <h3>Quick Links</h3>
-                <ul>
-                    <li><a href="index.html">Home</a></li>
-                    <li><a href="rooms.html">Rooms</a></li>
-                    <li><a href="service.html">Services</a></li>
-                    <li><a href="about.html">About</a></li>
-                </ul>
-            </div>
-
-            <div>
-                <h3>Services</h3>
-                <ul>
-                    <li><a href="#">Room Service</a></li>
-                    <li><a href="#">Housekeeping</a></li>
-                    <li><a href="#">Restaurant</a></li>
-                    <li><a href="#">Airport Transfer</a></li>
-                </ul>
-            </div>
-
-            <div>
-                <h3>Contact</h3>
-                <p>📍 Asansol, India</p>
-                <p>📞 +91 1800-123-4567</p>
-                <p>✉️ info@smarthotel.com</p>
-            </div>
-
+        <div>
+            <h3>Our Services</h3>
+            <ul>
+                <li><a href="service.html">Room Service</a></li>
+                <li><a href="service.html">Housekeeping</a></li>
+                <li><a href="service.html">Restaurant</a></li>
+                <li><a href="service.html">Airport Transfer</a></li>
+            </ul>
         </div>
 
-        <div class="copyright">
-            © 2026 HotelLux. All Rights Reserved.
+        <div>
+            <h3>Contact Us</h3>
+            <p>📍 Asansol, India</p>
+            <p>📞 +91 1800-123-4567</p>
+            <p>✉️ info@smarthotel.com</p>
         </div>
 
-    </footer>
+    </div>
+
+    <div class="copyright">
+        © 2026 Smart Hotel Booking System. All Rights Reserved.
+    </div>
+
+</footer>
+
+<script>
+// Animate service cards when they enter the screen
+const cards = document.querySelectorAll(".service-card");
+
+if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("show");
+                observer.unobserve(entry.target);
+            }
+        });
+    }, {
+        threshold: 0.12
+    });
+
+    cards.forEach((card) => observer.observe(card));
+} else {
+    cards.forEach((card) => card.classList.add("show"));
+}
+</script>
 
 </body>
 </html>
-```

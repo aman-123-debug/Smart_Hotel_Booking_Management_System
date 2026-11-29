@@ -1,1159 +1,1117 @@
+
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
-    <meta charset="UTF-8">
-
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-
-    <title>Contact Us - Smart Hotel</title>
-
-    <style>
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: Arial, sans-serif;
-        }
-
-        body {
-            background: #f5f7fa;
-            color: #222;
-        }
-
-        /* ================= NAVBAR ================= */
-
-        header {
-            min-height: 75px;
-            background: white;
-
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-
-            padding: 12px 7%;
-
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-
-            gap: 20px;
-        }
-
-        .logo {
-            font-size: 25px;
-            font-weight: bold;
-            color: #007bff;
-            white-space: nowrap;
-        }
-
-        nav {
-            display: flex;
-            gap: 24px;
-            align-items: center;
-            flex-wrap: wrap;
-            justify-content: center;
-        }
-
-        nav a {
-            text-decoration: none;
-            color: #333;
-            font-weight: 500;
-        }
-
-        nav a:hover,
-        nav a.active {
-            color: #007bff;
-        }
-
-        /* ================= LOGIN ================= */
-
-        .login {
-            background: #007bff;
-            color: white;
-            padding: 11px 22px;
-            border-radius: 6px;
-            text-decoration: none;
-            white-space: nowrap;
-        }
-
-        .login:hover {
-            background: #0056b3;
-        }
-
-        /* ================= USER PROFILE ================= */
-
-        .user-menu {
-            position: relative;
-            display: none;
-        }
-
-        .user-avatar {
-            width: 42px;
-            height: 42px;
-            border-radius: 50%;
-            border: 2px solid #007bff;
-            background: #007bff;
-            color: white;
-            font-size: 15px;
-            font-weight: bold;
-            cursor: pointer;
-
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .user-avatar:hover {
-            background: #0056b3;
-        }
-
-        .user-dropdown {
-            display: none;
-
-            position: absolute;
-            top: 52px;
-            right: 0;
-
-            width: 190px;
-
-            background: white;
-
-            border-radius: 8px;
-
-            box-shadow:
-                0 6px 20px rgba(0,0,0,0.18);
-
-            overflow: hidden;
-
-            z-index: 2000;
-        }
-
-        .user-dropdown.show {
-            display: block;
-        }
-
-        .user-name {
-            padding: 14px 15px;
-            color: #1d3557;
-            font-weight: bold;
-            border-bottom: 1px solid #eee;
-        }
-
-        .user-dropdown a,
-        .user-dropdown button {
-            display: block;
-            width: 100%;
-
-            padding: 12px 15px;
-
-            border: none;
-            background: white;
-
-            color: #333;
-
-            text-align: left;
-            text-decoration: none;
-
-            font-size: 14px;
-            cursor: pointer;
-        }
-
-        .user-dropdown a:hover,
-        .user-dropdown button:hover {
-            background: #f5f7fa;
-            color: #007bff;
-        }
-
-        /* ================= PAGE BANNER ================= */
-
-        .page-banner {
-            height: 300px;
-
-            background:
-                linear-gradient(
-                    rgba(0,0,0,0.6),
-                    rgba(0,0,0,0.6)
-                ),
-                linear-gradient(
-                    120deg,
-                    #1d3557,
-                    #457b9d
-                );
-
-            display: flex;
-            align-items: center;
-            justify-content: center;
-
-            text-align: center;
-
-            color: white;
-        }
-
-        .page-banner h1 {
-            font-size: 48px;
-            margin-bottom: 15px;
-        }
-
-        .page-banner p {
-            font-size: 18px;
-        }
-
-        /* ================= CONTACT SECTION ================= */
-
-        .contact-section {
-            width: 85%;
-            margin: auto;
-
-            padding: 70px 0;
-
-            display: grid;
-
-            grid-template-columns:
-                1fr 1.5fr;
-
-            gap: 40px;
-        }
-
-        /* ================= CONTACT INFO ================= */
-
-        .contact-info {
-            background: #007bff;
-            color: white;
-
-            padding: 40px;
-
-            border-radius: 12px;
-        }
-
-        .contact-info h2 {
-            font-size: 30px;
-            margin-bottom: 15px;
-        }
-
-        .contact-info > p {
-            line-height: 1.7;
-            margin-bottom: 30px;
-        }
-
-        .info-box {
-            display: flex;
-            align-items: flex-start;
-
-            gap: 15px;
-
-            margin-bottom: 25px;
-        }
-
-        .info-icon {
-            font-size: 25px;
-            width: 35px;
-        }
-
-        .info-box h3 {
-            margin-bottom: 5px;
-        }
-
-        .info-box p {
-            color: #e8f2ff;
-            line-height: 1.5;
-        }
-
-        /* ================= CONTACT FORM ================= */
-
-        .contact-form {
-            background: white;
-
-            padding: 40px;
-
-            border-radius: 12px;
-
-            box-shadow:
-                0 5px 20px rgba(0,0,0,0.10);
-        }
-
-        .contact-form h2 {
-            font-size: 30px;
-            margin-bottom: 25px;
-        }
-
-        .form-group {
-            margin-bottom: 20px;
-        }
-
-        .form-group label {
-            display: block;
-
-            font-weight: bold;
-
-            margin-bottom: 8px;
-        }
-
-        .form-group input,
-        .form-group textarea,
-        .form-group select {
-
-            width: 100%;
-
-            padding: 13px;
-
-            border: 1px solid #ddd;
-
-            border-radius: 6px;
-
-            font-size: 15px;
-
-            outline: none;
-        }
-
-        .form-group input:focus,
-        .form-group textarea:focus,
-        .form-group select:focus {
-            border-color: #007bff;
-        }
-
-        .form-group textarea {
-            height: 130px;
-            resize: vertical;
-        }
-
-        .submit-btn {
-            width: 100%;
-
-            padding: 14px;
-
-            background: #007bff;
-
-            border: none;
-
-            color: white;
-
-            font-size: 16px;
-
-            font-weight: bold;
-
-            border-radius: 6px;
-
-            cursor: pointer;
-        }
-
-        .submit-btn:hover {
-            background: #0056b3;
-        }
-
-        /* ================= MAP / LOCATION ================= */
-
-        .location {
-            background: white;
-
-            padding: 70px 7%;
-
-            text-align: center;
-        }
-
-        .location h2 {
-            font-size: 35px;
-            margin-bottom: 15px;
-        }
-
-        .location > p {
-            color: #666;
-            margin-bottom: 30px;
-        }
-
-        .map-box {
-            height: 300px;
-
-            max-width: 1100px;
-
-            margin: auto;
-
-            background: #dce8f5;
-
-            border-radius: 12px;
-
-            display: flex;
-            align-items: center;
-            justify-content: center;
-
-            font-size: 70px;
-        }
-
-        .map-text {
-            font-size: 18px;
-            margin-top: 15px;
-            color: #555;
-        }
-
-        /* ================= FOOTER ================= */
-
-        footer {
-            background: #17202a;
-            color: white;
-
-            padding-top: 50px;
-        }
-
-        .footer-container {
-            width: 85%;
-            margin: auto;
-
-            display: grid;
-
-            grid-template-columns:
-                2fr 1fr 1fr;
-
-            gap: 50px;
-
-            padding-bottom: 40px;
-        }
-
-        .footer-container h3 {
-            margin-bottom: 15px;
-        }
-
-        .footer-container p {
-            color: #ccc;
-            line-height: 1.7;
-        }
-
-        .footer-container a {
-            display: block;
-
-            color: #ccc;
-
-            text-decoration: none;
-
-            margin-bottom: 10px;
-        }
-
-        .footer-container a:hover {
-            color: white;
-        }
-
-        .copyright {
-            border-top: 1px solid #333;
-
-            text-align: center;
-
-            padding: 20px;
-
-            color: #bbb;
-        }
-
-        /* ================= RESPONSIVE ================= */
-
-        @media(max-width: 900px) {
-
-            header {
-                flex-wrap: wrap;
-                justify-content: center;
-            }
-
-            .contact-section {
-                grid-template-columns: 1fr;
-            }
-
-            .footer-container {
-                grid-template-columns: 1fr 1fr;
-            }
-
-        }
-
-        @media(max-width: 600px) {
-
-            header {
-                height: auto;
-
-                padding: 15px;
-
-                gap: 15px;
-            }
-
-            nav {
-                order: 3;
-
-                width: 100%;
-
-                justify-content: center;
-
-                flex-wrap: wrap;
-            }
-
-            .page-banner h1 {
-                font-size: 35px;
-            }
-
-            .contact-section {
-                width: 92%;
-            }
-
-            .contact-info,
-            .contact-form {
-                padding: 25px;
-            }
-
-            .footer-container {
-                grid-template-columns: 1fr;
-            }
-
-            .user-dropdown {
-                right: auto;
-                left: 50%;
-                transform: translateX(-50%);
-            }
-
-        }
-
-    </style>
-
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Us | Smart Hotel</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --burgundy: #541b2b;
+    --dark: #271017;
+    --gold: #c9a45c;
+    --gold-light: #e8d3a1;
+    --cream: #faf7f2;
+    --white: #fff;
+    --text: #33262a;
+    --muted: #776d6d;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+}
+
+a {
+    text-decoration: none;
+}
+
+/* NAVBAR */
+
+header {
+    background: rgba(39,16,23,.97);
+    backdrop-filter: blur(15px);
+    min-height: 76px;
+    padding: 15px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 25px rgba(0,0,0,.15);
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    font-weight: 700;
+    color: white;
+    white-space: nowrap;
+}
+
+.logo span {
+    color: var(--gold);
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+nav a {
+    color: #eee2df;
+    font-size: 14px;
+    font-weight: 500;
+    transition: .3s;
+    position: relative;
+}
+
+nav a:hover,
+nav a.active {
+    color: var(--gold);
+}
+
+nav a.active::after {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 2px;
+    background: var(--gold);
+    left: 0;
+    bottom: -8px;
+}
+
+/* LOGIN */
+
+.login {
+    background: var(--gold);
+    color: var(--dark);
+    padding: 11px 23px;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: .3s;
+}
+
+.login:hover {
+    background: var(--gold-light);
+    transform: translateY(-2px);
+}
+
+/* USER PROFILE */
+
+.user-menu {
+    position: relative;
+    display: none;
+}
+
+.user-avatar {
+    width: 43px;
+    height: 43px;
+    border-radius: 50%;
+    border: 2px solid var(--gold);
+    background: var(--burgundy);
+    color: var(--gold-light);
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: .3s;
+}
+
+.user-avatar:hover {
+    background: var(--gold);
+    color: var(--dark);
+}
+
+.user-dropdown {
+    display: none;
+    position: absolute;
+    top: 55px;
+    right: 0;
+    width: 200px;
+    background: white;
+    border-radius: 9px;
+    box-shadow: 0 8px 25px rgba(0,0,0,.2);
+    overflow: hidden;
+    z-index: 2000;
+}
+
+.user-dropdown.show {
+    display: block;
+    animation: fadeUp .25s ease;
+}
+
+.user-name {
+    padding: 15px;
+    color: var(--burgundy);
+    font-weight: 700;
+    border-bottom: 1px solid #eee;
+    overflow-wrap: anywhere;
+}
+
+.user-dropdown a,
+.user-dropdown button {
+    display: block;
+    width: 100%;
+    padding: 13px 15px;
+    border: none;
+    background: white;
+    color: #44363a;
+    text-align: left;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.user-dropdown a:hover,
+.user-dropdown button:hover {
+    background: #f8f0e8;
+    color: var(--burgundy);
+}
+
+/* HERO */
+
+.page-banner {
+    min-height: 390px;
+    background:
+        linear-gradient(rgba(30,9,17,.58), rgba(30,9,17,.75)),
+        url("https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1800&q=85")
+        center/cover no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    padding: 50px 20px;
+}
+
+.banner-content {
+    animation: fadeUp 1s ease both;
+}
+
+.banner-label {
+    color: var(--gold-light);
+    letter-spacing: 5px;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.page-banner h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(40px, 6vw, 62px);
+    margin-bottom: 17px;
+}
+
+.page-banner h1 span {
+    color: var(--gold-light);
+}
+
+.page-banner p {
+    color: #eee5e3;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+/* CONTACT SECTION */
+
+.contact-section {
+    width: 86%;
+    max-width: 1250px;
+    margin: auto;
+    padding: 85px 0;
+    display: grid;
+    grid-template-columns: .9fr 1.35fr;
+    gap: 35px;
+    align-items: stretch;
+}
+
+/* CONTACT INFO */
+
+.contact-info {
+    background: linear-gradient(145deg, #541b2b, #271017);
+    color: white;
+    padding: 43px 35px;
+    border-radius: 13px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 15px 35px rgba(84,27,43,.16);
+}
+
+.contact-info::after {
+    content: "✦";
+    position: absolute;
+    right: 15px;
+    bottom: -70px;
+    font-size: 200px;
+    color: rgba(201,164,92,.07);
+    pointer-events: none;
+}
+
+.info-label {
+    color: var(--gold-light);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    margin-bottom: 17px;
+}
+
+.contact-info h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.contact-info > p {
+    color: #e2d5d6;
+    line-height: 1.8;
+    font-size: 14px;
+    margin-bottom: 35px;
+}
+
+.info-box {
+    display: flex;
+    gap: 17px;
+    margin-bottom: 28px;
+    position: relative;
+    z-index: 1;
+}
+
+.info-icon {
+    width: 47px;
+    height: 47px;
+    flex-shrink: 0;
+    background: rgba(201,164,92,.15);
+    border: 1px solid rgba(201,164,92,.4);
+    color: var(--gold-light);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+}
+
+.info-box h3 {
+    color: var(--gold-light);
+    font-size: 15px;
+    margin-bottom: 7px;
+}
+
+.info-box p {
+    color: #e2d5d6;
+    font-size: 13px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+/* CONTACT FORM */
+
+.contact-form {
+    background: white;
+    padding: 43px;
+    border-radius: 13px;
+    box-shadow: 0 10px 35px rgba(54,27,30,.07);
+    border: 1px solid #eee6dd;
+}
+
+.form-label {
+    color: #a17b3d;
+    letter-spacing: 3px;
+    font-size: 11px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.contact-form h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    color: var(--burgundy);
+    margin-bottom: 12px;
+}
+
+.form-description {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 30px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 17px;
+}
+
+.form-group {
+    margin-bottom: 19px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    font-size: 13px;
+    color: #45353a;
+    margin-bottom: 9px;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #e6ddd6;
+    border-radius: 5px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    color: var(--text);
+    background: #fdfcfb;
+    outline: none;
+    transition: .3s;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(201,164,92,.12);
+    background: white;
+}
+
+.form-group textarea {
+    height: 130px;
+    resize: vertical;
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 16px;
+    background: var(--burgundy);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.submit-btn:hover {
+    background: var(--gold);
+    color: var(--dark);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(201,164,92,.2);
+}
+
+.form-status {
+    display: none;
+    padding: 13px;
+    margin-top: 17px;
+    border-radius: 5px;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.form-status.show {
+    display: block;
+}
+
+.form-status.info {
+    background: #fff6e5;
+    color: #74551c;
+    border: 1px solid #ead6a9;
+}
+
+/* LOCATION */
+
+.location {
+    background: white;
+    padding: 75px 7%;
+    text-align: center;
+}
+
+.location .small-title {
+    color: #a17b3d;
+    letter-spacing: 4px;
+    font-size: 11px;
+    font-weight: 700;
+    margin-bottom: 14px;
+}
+
+.location h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    color: var(--burgundy);
+    margin-bottom: 12px;
+}
+
+.location > p {
+    color: var(--muted);
+    margin-bottom: 30px;
+    font-size: 14px;
+}
+
+.map-box {
+    max-width: 1100px;
+    height: 350px;
+    margin: auto;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #eee5dc;
+}
+
+.map-box iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.map-text {
+    margin-top: 18px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* FOOTER */
+
+footer {
+    background: var(--dark);
+    color: white;
+    padding: 60px 7% 22px;
+}
+
+.footer-container {
+    max-width: 1250px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1.3fr;
+    gap: 45px;
+    padding-bottom: 40px;
+}
+
+.footer-container h3 {
+    font-family: 'Playfair Display', serif;
+    color: var(--gold);
+    font-size: 20px;
+    margin-bottom: 20px;
+}
+
+.footer-brand {
+    font-size: 25px !important;
+}
+
+.footer-container p {
+    color: #cfc1c3;
+    line-height: 1.9;
+    font-size: 13px;
+    margin-bottom: 9px;
+}
+
+.footer-container a {
+    display: block;
+    color: #cfc1c3;
+    font-size: 13px;
+    margin-bottom: 13px;
+    transition: .3s;
+}
+
+.footer-container a:hover {
+    color: var(--gold);
+    padding-left: 5px;
+}
+
+.copyright {
+    border-top: 1px solid rgba(255,255,255,.13);
+    text-align: center;
+    padding: 22px 10px 0;
+    color: #a99a9d;
+    font-size: 12px;
+}
+
+/* ANIMATION */
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 1000px) {
+    header {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .contact-section {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-container {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media(max-width: 650px) {
+    header {
+        padding: 17px 5%;
+        gap: 17px;
+    }
+
+    .logo {
+        font-size: 22px;
+    }
+
+    nav {
+        order: 3;
+        width: 100%;
+        gap: 14px 19px;
+    }
+
+    nav a {
+        font-size: 12px;
+    }
+
+    .page-banner {
+        min-height: 320px;
+    }
+
+    .contact-section {
+        width: 92%;
+        padding: 55px 0;
+        gap: 22px;
+    }
+
+    .contact-info,
+    .contact-form {
+        padding: 28px 23px;
+    }
+
+    .contact-info h2,
+    .contact-form h2 {
+        font-size: 27px;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .location {
+        padding: 55px 5%;
+    }
+
+    .location h2 {
+        font-size: 30px;
+    }
+
+    .map-box {
+        height: 270px;
+    }
+
+    .footer-container {
+        grid-template-columns: 1fr;
+        gap: 27px;
+    }
+
+    .user-dropdown {
+        right: auto;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+</style>
 </head>
 
 <body>
 
-    <!-- ================= NAVBAR ================= -->
+<!-- NAVBAR -->
 
-    <header>
+<header>
 
-        <div class="logo">
-            🏨 Smart Hotel
-        </div>
+    <a href="index.html" class="logo">
+        🏨 Smart Hotel<span>.</span>
+    </a>
 
-        <nav>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="rooms.html">Rooms</a>
+        <a href="booking.html">Booking</a>
+        <a href="service.html">Services</a>
+        <a href="about.html">About</a>
+        <a href="contact.html" class="active">Contact</a>
+    </nav>
 
-            <a href="index.html">
-                Home
+    <a href="login.html" class="login" id="loginLink">
+        Login
+    </a>
+
+    <div class="user-menu" id="userMenu">
+
+        <button type="button" class="user-avatar" id="userAvatar">
+            U
+        </button>
+
+        <div class="user-dropdown" id="userDropdown">
+
+            <div class="user-name" id="userName">
+                User
+            </div>
+
+            <a href="my_booking.html">
+                My Booking
             </a>
 
-            <a href="rooms.html">
-                Rooms
-            </a>
-
-            <a href="booking.html">
-                Booking
-            </a>
-
-            <a href="service.html">
-                Services
-            </a>
-
-            <a href="about.html">
-                About
-            </a>
-
-            <a href="contact.html" class="active">
-                Contact
-            </a>
-
-        </nav>
-
-        <!-- LOGIN -->
-
-        <a
-            href="login.html"
-            class="login"
-            id="loginLink">
-            Login
-        </a>
-
-        <!-- USER PROFILE -->
-
-        <div
-            class="user-menu"
-            id="userMenu">
-
-            <button
-                type="button"
-                class="user-avatar"
-                id="userAvatar">
-                U
+            <button type="button" id="logoutBtn">
+                Logout
             </button>
 
-            <div
-                class="user-dropdown"
-                id="userDropdown">
+        </div>
 
-                <div
-                    class="user-name"
-                    id="userName">
-                    User
-                </div>
+    </div>
 
-                <a href="my_booking.html">
-                    My Booking
-                </a>
+</header>
 
-                <button
-                    type="button"
-                    id="logoutBtn">
-                    Logout
-                </button>
+<!-- HERO -->
 
+<section class="page-banner">
+
+    <div class="banner-content">
+
+        <div class="banner-label">
+            WE ARE HERE FOR YOU
+        </div>
+
+        <h1>Contact <span>Us</span></h1>
+
+        <p>
+            Your comfort is our priority. Get in touch with our team
+            for bookings, enquiries and assistance.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- CONTACT SECTION -->
+
+<section class="contact-section">
+
+    <!-- CONTACT INFORMATION -->
+
+    <div class="contact-info">
+
+        <div class="info-label">
+            CONTACT INFORMATION
+        </div>
+
+        <h2>Let's Talk</h2>
+
+        <p>
+            Have questions about our rooms, reservations or hotel
+            facilities? Our team is available to help you.
+        </p>
+
+        <div class="info-box">
+
+            <div class="info-icon">📍</div>
+
+            <div>
+                <h3>Our Address</h3>
+                <p>
+                    Smart Hotel, Asansol,
+                    West Bengal, India
+                </p>
             </div>
 
         </div>
 
-    </header>
+        <div class="info-box">
 
-    <!-- ================= PAGE BANNER ================= -->
+            <div class="info-icon">📞</div>
 
-    <section class="page-banner">
-
-        <div>
-
-            <h1>
-                Contact Us
-            </h1>
-
-            <p>
-                We are here to help you
-            </p>
-
-        </div>
-
-    </section>
-
-    <!-- ================= CONTACT ================= -->
-
-    <section class="contact-section">
-
-        <!-- CONTACT INFORMATION -->
-
-        <div class="contact-info">
-
-            <h2>
-                Get In Touch
-            </h2>
-
-            <p>
-                Have any questions about our rooms,
-                booking or services? Feel free to
-                contact us.
-            </p>
-
-            <div class="info-box">
-
-                <div class="info-icon">
-                    📍
-                </div>
-
-                <div>
-
-                    <h3>
-                        Address
-                    </h3>
-
-                    <p>
-                        Smart Hotel, Asansol,
-                        West Bengal, India
-                    </p>
-
-                </div>
-
-            </div>
-
-            <div class="info-box">
-
-                <div class="info-icon">
-                    📞
-                </div>
-
-                <div>
-
-                    <h3>
-                        Phone
-                    </h3>
-
-                    <p>
-                        +91 1800-123-4567
-                    </p>
-
-                </div>
-
-            </div>
-
-            <div class="info-box">
-
-                <div class="info-icon">
-                    ✉️
-                </div>
-
-                <div>
-
-                    <h3>
-                        Email
-                    </h3>
-
-                    <p>
-                        smarthotel@gmail.com
-                    </p>
-
-                </div>
-
-            </div>
-
-            <div class="info-box">
-
-                <div class="info-icon">
-                    🕐
-                </div>
-
-                <div>
-
-                    <h3>
-                        Working Hours
-                    </h3>
-
-                    <p>
-                        Monday - Sunday
-                        <br>
-                        24 Hours
-                    </p>
-
-                </div>
-
+            <div>
+                <h3>Phone Number</h3>
+                <p>+91 1800-123-4567</p>
             </div>
 
         </div>
 
-        <!-- CONTACT FORM -->
+        <div class="info-box">
 
-        <div class="contact-form">
+            <div class="info-icon">✉️</div>
 
-            <h2>
-                Send Us a Message
-            </h2>
+            <div>
+                <h3>Email Address</h3>
+                <p>smarthotel@gmail.com</p>
+            </div>
 
-            <form onsubmit="sendMessage(event)">
+        </div>
+
+        <div class="info-box">
+
+            <div class="info-icon">🕐</div>
+
+            <div>
+                <h3>Working Hours</h3>
+                <p>
+                    Monday - Sunday<br>
+                    Available 24 Hours
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- CONTACT FORM -->
+
+    <div class="contact-form">
+
+        <div class="form-label">
+            SEND AN ENQUIRY
+        </div>
+
+        <h2>Send Us a Message</h2>
+
+        <p class="form-description">
+            Fill out the form below and tell us how we can assist you.
+        </p>
+
+        <form id="contactForm">
+
+            <div class="form-row">
 
                 <div class="form-group">
-
-                    <label>
-                        Full Name
-                    </label>
+                    <label for="name">Full Name *</label>
 
                     <input
                         type="text"
                         id="name"
-                        placeholder="Enter your name"
+                        placeholder="Enter your full name"
+                        maxlength="100"
                         required>
-
                 </div>
 
                 <div class="form-group">
-
-                    <label>
-                        Email Address
-                    </label>
+                    <label for="email">Email Address *</label>
 
                     <input
                         type="email"
                         id="email"
                         placeholder="Enter your email"
+                        maxlength="150"
                         required>
-
                 </div>
 
-                <div class="form-group">
+            </div>
 
-                    <label>
-                        Phone Number
-                    </label>
+            <div class="form-row">
+
+                <div class="form-group">
+                    <label for="phone">Phone Number *</label>
 
                     <input
                         type="tel"
                         id="phone"
                         placeholder="Enter your phone number"
+                        pattern="[0-9+\-\s]{10,15}"
+                        maxlength="15"
                         required>
-
                 </div>
 
                 <div class="form-group">
-
-                    <label>
-                        Subject
-                    </label>
+                    <label for="subject">Subject</label>
 
                     <select id="subject">
-
-                        <option>
-                            Room Booking
-                        </option>
-
-                        <option>
-                            Payment
-                        </option>
-
-                        <option>
-                            Room Information
-                        </option>
-
-                        <option>
-                            General Inquiry
-                        </option>
-
-                        <option>
-                            Other
-                        </option>
-
+                        <option value="Room Booking">Room Booking</option>
+                        <option value="Payment">Payment</option>
+                        <option value="Room Information">Room Information</option>
+                        <option value="General Inquiry">General Inquiry</option>
+                        <option value="Other">Other</option>
                     </select>
-
                 </div>
 
-                <div class="form-group">
+            </div>
 
-                    <label>
-                        Message
-                    </label>
+            <div class="form-group">
 
-                    <textarea
-                        id="message"
-                        placeholder="Write your message here..."
-                        required></textarea>
+                <label for="message">Your Message *</label>
 
-                </div>
-
-                <button
-                    type="submit"
-                    class="submit-btn">
-
-                    Send Message
-
-                </button>
-
-            </form>
-
-        </div>
-
-    </section>
-
-    <!-- ================= LOCATION ================= -->
-
-    <section class="location">
-
-        <h2>
-            Our Location
-        </h2>
-
-        <p>
-            Visit us and experience Smart Hotel.
-        </p>
-
-        <div class="map-box">
-            📍
-        </div>
-
-        <p class="map-text">
-            Smart Hotel, Asansol, West Bengal, India
-        </p>
-
-    </section>
-
-    <!-- ================= FOOTER ================= -->
-
-    <footer>
-
-        <div class="footer-container">
-
-            <div>
-
-                <h3>
-                    🏨 Smart Hotel
-                </h3>
-
-                <p>
-                    Smart Hotel Booking Management
-                    System for easy and secure hotel
-                    reservations.
-                </p>
+                <textarea
+                    id="message"
+                    placeholder="Write your message here..."
+                    maxlength="2000"
+                    required></textarea>
 
             </div>
 
-            <div>
+            <button type="submit" class="submit-btn">
+                SEND MESSAGE →
+            </button>
 
-                <h3>
-                    Quick Links
-                </h3>
+            <div class="form-status info" id="formStatus" role="status" aria-live="polite"></div>
 
-                <a href="index.html">
-                    Home
-                </a>
+        </form>
 
-                <a href="rooms.html">
-                    Rooms
-                </a>
+    </div>
 
-                <a href="booking.html">
-                    Booking
-                </a>
+</section>
 
-                <a href="service.html">
-                    Services
-                </a>
+<!-- LOCATION -->
 
-                <a href="about.html">
-                    About
-                </a>
+<section class="location">
 
-                <a href="my_booking.html">
-                    My Booking
-                </a>
+    <div class="small-title">
+        FIND US
+    </div>
 
-            </div>
+    <h2>Our Location</h2>
 
-            <div>
+    <p>
+        We look forward to welcoming you to Smart Hotel.
+    </p>
 
-                <h3>
-                    Contact
-                </h3>
+    <div class="map-box">
 
-                <p>
-                    Email: smarthotel@gmail.com
-                </p>
+        <iframe
+            src="https://www.google.com/maps?q=Asansol,West+Bengal,India&output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="Map showing Asansol, West Bengal">
+        </iframe>
 
-                <p>
-                    Phone: +91 1800-123-4567
-                </p>
+    </div>
 
-                <p>
-                    Asansol, West Bengal
-                </p>
+    <p class="map-text">
+        📍 Smart Hotel, Asansol, West Bengal, India
+    </p>
 
-            </div>
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <div class="footer-container">
+
+        <div>
+
+            <h3 class="footer-brand">
+                🏨 Smart Hotel.
+            </h3>
+
+            <p>
+                Experience comfort, luxury and exceptional hospitality
+                with our Smart Hotel Booking Management System.
+                Your perfect stay begins here.
+            </p>
 
         </div>
 
-        <div class="copyright">
+        <div>
 
-            © 2026 Smart Hotel. All Rights Reserved.
+            <h3>Quick Links</h3>
+
+            <a href="index.html">Home</a>
+            <a href="rooms.html">Rooms</a>
+            <a href="booking.html">Booking</a>
+            <a href="service.html">Services</a>
+            <a href="about.html">About</a>
+            <a href="my_booking.html">My Booking</a>
 
         </div>
 
-    </footer>
+        <div>
 
-    <!-- ================= JAVASCRIPT ================= -->
+            <h3>Contact Details</h3>
 
-    <script>
+            <p>📍 Asansol, West Bengal, India</p>
+            <p>📞 +91 1800-123-4567</p>
+            <p>✉️ smarthotel@gmail.com</p>
 
-        /* ================= CONTACT FORM ================= */
+        </div>
 
-        function sendMessage(event) {
+    </div>
 
-            event.preventDefault();
+    <div class="copyright">
+        © 2026 Smart Hotel Booking System. All Rights Reserved.
+    </div>
 
-            const name =
-                document.getElementById(
-                    "name"
-                ).value;
+</footer>
 
-            alert(
-                "Thank you " +
-                name +
-                "! Your message has been sent successfully."
-            );
+<!-- JAVASCRIPT -->
 
-            document.querySelector(
-                ".contact-form form"
-            ).reset();
+<script>
 
+/* CONTACT FORM - DEMO MODE */
+
+document.getElementById("contactForm").addEventListener(
+    "submit",
+    function(event) {
+
+        event.preventDefault();
+
+        const name = document.getElementById("name").value.trim();
+        const status = document.getElementById("formStatus");
+
+        if (!name) {
+            status.textContent = "Please enter your name.";
+            status.classList.add("show");
+            return;
         }
 
+        status.textContent =
+            "Thank you, " + name +
+            "! Your form has been validated. This is currently a demo form; no email or message has been sent. Backend/email integration is required.";
 
-        /* ================= USER PROFILE ================= */
+        status.classList.add("show");
 
-        document.addEventListener(
-            "DOMContentLoaded",
-            function() {
+        this.reset();
+    }
+);
 
-                const currentUserJSON =
-                    localStorage.getItem(
-                        "currentUser"
-                    );
 
-                const loginLink =
-                    document.getElementById(
-                        "loginLink"
-                    );
+/* USER LOGIN / PROFILE */
 
-                const userMenu =
-                    document.getElementById(
-                        "userMenu"
-                    );
+document.addEventListener("DOMContentLoaded", function() {
 
-                const userAvatar =
-                    document.getElementById(
-                        "userAvatar"
-                    );
+    const loginLink = document.getElementById("loginLink");
+    const userMenu = document.getElementById("userMenu");
+    const userAvatar = document.getElementById("userAvatar");
+    const userName = document.getElementById("userName");
+    const userDropdown = document.getElementById("userDropdown");
+    const logoutBtn = document.getElementById("logoutBtn");
 
-                const userName =
-                    document.getElementById(
-                        "userName"
-                    );
+    const currentUserJSON = localStorage.getItem("currentUser");
 
-                const userDropdown =
-                    document.getElementById(
-                        "userDropdown"
-                    );
+    if (!currentUserJSON) {
 
-                const logoutBtn =
-                    document.getElementById(
-                        "logoutBtn"
-                    );
+        loginLink.style.display = "inline-block";
+        userMenu.style.display = "none";
 
+        return;
+    }
 
-                /* NOT LOGGED IN */
+    let currentUser;
 
-                if (!currentUserJSON) {
+    try {
 
-                    loginLink.style.display =
-                        "inline-block";
+        currentUser = JSON.parse(currentUserJSON);
 
-                    userMenu.style.display =
-                        "none";
+    } catch (error) {
 
-                    return;
-                }
+        localStorage.removeItem("currentUser");
 
+        loginLink.style.display = "inline-block";
+        userMenu.style.display = "none";
 
-                let currentUser;
+        return;
+    }
 
-                try {
+    if (!currentUser || typeof currentUser !== "object") {
 
-                    currentUser =
-                        JSON.parse(
-                            currentUserJSON
-                        );
+        localStorage.removeItem("currentUser");
 
-                } catch (error) {
+        loginLink.style.display = "inline-block";
+        userMenu.style.display = "none";
 
-                    localStorage.removeItem(
-                        "currentUser"
-                    );
+        return;
+    }
 
-                    loginLink.style.display =
-                        "inline-block";
+    loginLink.style.display = "none";
+    userMenu.style.display = "block";
 
-                    userMenu.style.display =
-                        "none";
+    const fullName =
+        currentUser.full_name ||
+        currentUser.username ||
+        "User";
 
-                    return;
-                }
+    userName.textContent = fullName;
 
+    const nameParts = fullName.trim().split(/\s+/);
 
-                /* LOGGED IN */
+    let initials;
 
-                loginLink.style.display =
-                    "none";
+    if (nameParts.length >= 2) {
+        initials =
+            nameParts[0].charAt(0) +
+            nameParts[1].charAt(0);
+    } else {
+        initials = fullName.substring(0, 2);
+    }
 
-                userMenu.style.display =
-                    "block";
+    userAvatar.textContent = initials.toUpperCase();
 
+    /* OPEN / CLOSE PROFILE */
 
-                const fullName =
-                    currentUser.full_name ||
-                    currentUser.username ||
-                    "User";
+    userAvatar.addEventListener("click", function(event) {
 
+        event.stopPropagation();
 
-                userName.textContent =
-                    fullName;
+        userDropdown.classList.toggle("show");
 
+    });
 
-                /* INITIALS */
+    document.addEventListener("click", function(event) {
 
-                const nameParts =
-                    fullName
-                        .trim()
-                        .split(/\s+/);
+        if (!userMenu.contains(event.target)) {
+            userDropdown.classList.remove("show");
+        }
 
+    });
 
-                let initials = "";
+    /* LOGOUT */
 
+    logoutBtn.addEventListener("click", function() {
 
-                if (nameParts.length >= 2) {
+        localStorage.removeItem("currentUser");
 
-                    initials =
-                        nameParts[0].charAt(0) +
-                        nameParts[1].charAt(0);
+        window.location.href = "login.html";
 
-                } else {
+    });
 
-                    initials =
-                        fullName.substring(
-                            0,
-                            2
-                        );
+});
 
-                }
-
-
-                userAvatar.textContent =
-                    initials.toUpperCase();
-
-
-                /* OPEN DROPDOWN */
-
-                userAvatar.addEventListener(
-                    "click",
-                    function(event) {
-
-                        event.stopPropagation();
-
-                        userDropdown.classList.toggle(
-                            "show"
-                        );
-
-                    }
-                );
-
-
-                /* CLOSE DROPDOWN */
-
-                document.addEventListener(
-                    "click",
-                    function(event) {
-
-                        if (
-                            !userMenu.contains(
-                                event.target
-                            )
-                        ) {
-
-                            userDropdown.classList.remove(
-                                "show"
-                            );
-
-                        }
-
-                    }
-                );
-
-
-                /* LOGOUT */
-
-                logoutBtn.addEventListener(
-                    "click",
-                    function() {
-
-                        localStorage.removeItem(
-                            "currentUser"
-                        );
-
-                        window.location.href =
-                            "login.html";
-
-                    }
-                );
-
-            }
-        );
-
-    </script>
+</script>
 
 </body>
 </html>

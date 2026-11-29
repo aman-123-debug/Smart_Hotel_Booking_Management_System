@@ -1,1024 +1,786 @@
+
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
-    <meta charset="UTF-8">
-
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-
-    <title>About Us - Smart Hotel</title>
-
-    <style>
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: Arial, sans-serif;
-        }
-
-        body {
-            background: #f5f7fa;
-            color: #222;
-        }
-
-        /* ================= NAVBAR ================= */
-
-        header {
-            min-height: 75px;
-            background: white;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 12px 7%;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            gap: 20px;
-        }
-
-        .logo {
-            font-size: 25px;
-            font-weight: bold;
-            color: #007bff;
-            white-space: nowrap;
-        }
-
-        nav {
-            display: flex;
-            gap: 24px;
-            align-items: center;
-            flex-wrap: wrap;
-            justify-content: center;
-        }
-
-        nav a {
-            text-decoration: none;
-            color: #333;
-            font-weight: 500;
-        }
-
-        nav a:hover,
-        nav a.active {
-            color: #007bff;
-        }
-
-        .login {
-            text-decoration: none;
-            background: #007bff;
-            color: white;
-            padding: 11px 22px;
-            border-radius: 6px;
-            white-space: nowrap;
-        }
-
-        .login:hover {
-            background: #0056b3;
-        }
-
-        /* ================= USER PROFILE ================= */
-
-        .user-menu {
-            position: relative;
-            display: none;
-        }
-
-        .user-avatar {
-            width: 42px;
-            height: 42px;
-            border-radius: 50%;
-            border: 2px solid #007bff;
-            background: #007bff;
-            color: white;
-            font-size: 15px;
-            font-weight: bold;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .user-avatar:hover {
-            background: #0056b3;
-        }
-
-        .user-dropdown {
-            display: none;
-            position: absolute;
-            top: 50px;
-            right: 0;
-            width: 190px;
-            background: white;
-            border-radius: 8px;
-            box-shadow: 0 6px 20px rgba(0,0,0,0.18);
-            overflow: hidden;
-            z-index: 2000;
-        }
-
-        .user-dropdown.show {
-            display: block;
-        }
-
-        .user-name {
-            padding: 14px 15px;
-            color: #1d3557;
-            font-weight: bold;
-            border-bottom: 1px solid #eee;
-        }
-
-        .user-dropdown a,
-        .user-dropdown button {
-            display: block;
-            width: 100%;
-            padding: 12px 15px;
-            border: none;
-            background: white;
-            color: #333;
-            text-align: left;
-            text-decoration: none;
-            font-size: 14px;
-            cursor: pointer;
-        }
-
-        .user-dropdown a:hover,
-        .user-dropdown button:hover {
-            background: #f5f7fa;
-            color: #007bff;
-        }
-
-        /* ================= PAGE BANNER ================= */
-
-        .page-banner {
-            height: 300px;
-
-            background:
-                linear-gradient(
-                    rgba(0,0,0,0.6),
-                    rgba(0,0,0,0.6)
-                ),
-                linear-gradient(
-                    120deg,
-                    #1d3557,
-                    #457b9d
-                );
-
-            display: flex;
-            align-items: center;
-            justify-content: center;
-
-            text-align: center;
-            color: white;
-        }
-
-        .page-banner h1 {
-            font-size: 48px;
-            margin-bottom: 15px;
-        }
-
-        .page-banner p {
-            font-size: 18px;
-        }
-
-        /* ================= ABOUT ================= */
-
-        .about-section {
-            width: 85%;
-            margin: auto;
-            padding: 80px 0;
-
-            display: flex;
-            gap: 60px;
-            align-items: center;
-        }
-
-        .about-image {
-            width: 50%;
-            height: 380px;
-
-            background: #dce8f5;
-
-            border-radius: 12px;
-
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .hotel-icon {
-            font-size: 120px;
-        }
-
-        .about-content {
-            width: 50%;
-        }
-
-        .about-content h2 {
-            font-size: 36px;
-            color: #222;
-            margin-bottom: 20px;
-        }
-
-        .about-content p {
-            color: #555;
-            line-height: 1.8;
-            margin-bottom: 18px;
-        }
-
-        /* ================= BUTTON ================= */
-
-        .btn {
-            display: inline-block;
-            margin-top: 10px;
-
-            background: #007bff;
-            color: white;
-
-            padding: 13px 25px;
-
-            text-decoration: none;
-            border-radius: 6px;
-        }
-
-        .btn:hover {
-            background: #0056b3;
-        }
-
-        /* ================= FEATURES ================= */
-
-        .features {
-            background: white;
-            padding: 70px 7%;
-            text-align: center;
-        }
-
-        .features h2 {
-            font-size: 35px;
-            margin-bottom: 40px;
-        }
-
-        .feature-container {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 25px;
-        }
-
-        .feature-card {
-            padding: 30px 20px;
-            background: #f5f7fa;
-            border-radius: 10px;
-
-            box-shadow:
-                0 4px 15px rgba(0,0,0,0.08);
-        }
-
-        .feature-card span {
-            font-size: 45px;
-        }
-
-        .feature-card h3 {
-            margin: 15px 0 10px;
-        }
-
-        .feature-card p {
-            color: #666;
-            line-height: 1.6;
-        }
-
-        /* ================= MISSION ================= */
-
-        .mission {
-            width: 85%;
-            margin: auto;
-            padding: 80px 0;
-
-            text-align: center;
-        }
-
-        .mission h2 {
-            font-size: 35px;
-            margin-bottom: 20px;
-        }
-
-        .mission p {
-            max-width: 850px;
-            margin: auto;
-
-            color: #555;
-            line-height: 1.8;
-
-            font-size: 17px;
-        }
-
-        /* ================= STATISTICS ================= */
-
-        .stats {
-            background: #007bff;
-            color: white;
-
-            padding: 60px 7%;
-
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-
-            text-align: center;
-            gap: 20px;
-        }
-
-        .stat h2 {
-            font-size: 38px;
-            margin-bottom: 8px;
-        }
-
-        .stat p {
-            font-size: 16px;
-        }
-
-        /* ================= FOOTER ================= */
-
-        footer {
-            background: #17202a;
-            color: white;
-            padding-top: 50px;
-        }
-
-        .footer-container {
-            width: 85%;
-            margin: auto;
-
-            display: grid;
-            grid-template-columns: 2fr 1fr 1fr;
-
-            gap: 50px;
-
-            padding-bottom: 40px;
-        }
-
-        .footer-container h3 {
-            margin-bottom: 15px;
-        }
-
-        .footer-container p {
-            color: #ccc;
-            line-height: 1.7;
-        }
-
-        .footer-container a {
-            display: block;
-            color: #ccc;
-            text-decoration: none;
-            margin-bottom: 10px;
-        }
-
-        .footer-container a:hover {
-            color: white;
-        }
-
-        .copyright {
-            border-top: 1px solid #333;
-
-            text-align: center;
-
-            padding: 20px;
-
-            color: #bbb;
-        }
-
-        /* ================= RESPONSIVE ================= */
-
-        @media(max-width: 900px) {
-
-            header {
-                flex-wrap: wrap;
-                justify-content: center;
-            }
-
-            .about-section {
-                flex-direction: column;
-            }
-
-            .about-image,
-            .about-content {
-                width: 100%;
-            }
-
-            .feature-container {
-                grid-template-columns: 1fr 1fr;
-            }
-
-            .stats {
-                grid-template-columns: 1fr 1fr;
-            }
-
-            .footer-container {
-                grid-template-columns: 1fr 1fr;
-            }
-        }
-
-        @media(max-width: 600px) {
-
-            header {
-                padding: 15px;
-            }
-
-            nav {
-                width: 100%;
-                justify-content: center;
-                gap: 14px;
-            }
-
-            .page-banner h1 {
-                font-size: 35px;
-            }
-
-            .feature-container,
-            .stats,
-            .footer-container {
-                grid-template-columns: 1fr;
-            }
-
-            .user-dropdown {
-                right: auto;
-                left: 50%;
-                transform: translateX(-50%);
-            }
-        }
-
-    </style>
-
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Us | Smart Hotel</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --burgundy: #641b32;
+    --burgundy-dark: #35101f;
+    --gold: #c9a45c;
+    --gold-light: #e5c98e;
+    --cream: #faf7f2;
+    --white: #fff;
+    --text: #292329;
+    --muted: #777078;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+}
+
+a { text-decoration: none; }
+
+/* NAVBAR */
+header {
+    min-height: 82px;
+    background: rgba(53,16,31,.98);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 7%;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    gap: 20px;
+    box-shadow: 0 4px 20px rgba(0,0,0,.15);
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    color: var(--gold-light);
+    font-size: 26px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+nav a {
+    color: #f4e9e9;
+    font-size: 14px;
+    font-weight: 600;
+    transition: .3s;
+}
+
+nav a:hover,
+nav a.active {
+    color: var(--gold-light);
+}
+
+.login {
+    background: var(--gold);
+    color: var(--burgundy-dark);
+    padding: 11px 23px;
+    border-radius: 4px;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: .3s;
+}
+
+.login:hover {
+    background: var(--gold-light);
+    transform: translateY(-2px);
+}
+
+/* PROFILE */
+.user-menu {
+    position: relative;
+    display: none;
+}
+
+.user-avatar {
+    width: 43px;
+    height: 43px;
+    border-radius: 50%;
+    border: 2px solid var(--gold);
+    background: var(--gold);
+    color: var(--burgundy-dark);
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.user-dropdown {
+    display: none;
+    position: absolute;
+    top: 53px;
+    right: 0;
+    width: 195px;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 8px 25px rgba(0,0,0,.2);
+    overflow: hidden;
+    z-index: 2000;
+}
+
+.user-dropdown.show { display: block; }
+
+.user-name {
+    padding: 15px;
+    color: var(--burgundy);
+    font-weight: 700;
+    border-bottom: 1px solid #eee;
+}
+
+.user-dropdown a,
+.user-dropdown button {
+    display: block;
+    width: 100%;
+    padding: 13px 15px;
+    background: white;
+    border: none;
+    color: #333;
+    text-align: left;
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.user-dropdown a:hover,
+.user-dropdown button:hover {
+    background: #faf3f3;
+    color: var(--burgundy);
+}
+
+/* HERO */
+.hero {
+    min-height: 410px;
+    background:
+        linear-gradient(90deg, rgba(35,8,19,.82), rgba(35,8,19,.45)),
+        url('https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1900&q=85');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    padding: 50px 20px;
+}
+
+.hero-content { max-width: 750px; }
+
+.hero small {
+    color: var(--gold-light);
+    letter-spacing: 5px;
+    font-weight: 700;
+    font-size: 12px;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 6vw, 68px);
+    margin: 20px 0;
+}
+
+.hero p {
+    color: #eee;
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+/* COMMON */
+.section-label {
+    color: var(--gold);
+    font-weight: 800;
+    letter-spacing: 3px;
+    font-size: 12px;
+    text-transform: uppercase;
+}
+
+.section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(30px, 4vw, 43px);
+    color: var(--burgundy-dark);
+    margin: 12px 0 20px;
+}
+
+/* ABOUT */
+.about-section {
+    max-width: 1200px;
+    margin: auto;
+    padding: 95px 30px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 65px;
+    align-items: center;
+}
+
+.about-image {
+    position: relative;
+    min-height: 420px;
+}
+
+.about-image img {
+    width: 100%;
+    height: 420px;
+    object-fit: cover;
+    border-radius: 5px;
+    box-shadow: 15px 15px 0 var(--gold);
+}
+
+.image-caption {
+    position: absolute;
+    bottom: -20px;
+    right: -10px;
+    background: var(--burgundy);
+    color: white;
+    padding: 18px 25px;
+    border-left: 4px solid var(--gold);
+}
+
+.image-caption strong {
+    display: block;
+    color: var(--gold-light);
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+}
+
+.about-content p {
+    color: var(--muted);
+    line-height: 1.9;
+    margin-bottom: 17px;
+    font-size: 15px;
+}
+
+.btn {
+    display: inline-block;
+    margin-top: 12px;
+    background: var(--burgundy);
+    color: white;
+    padding: 14px 27px;
+    border-radius: 3px;
+    font-weight: 700;
+    transition: .3s;
+}
+
+.btn:hover {
+    background: var(--gold);
+    color: var(--burgundy-dark);
+    transform: translateY(-3px);
+}
+
+/* FEATURES */
+.features {
+    background: white;
+    padding: 85px 7%;
+    text-align: center;
+}
+
+.features-heading { margin-bottom: 45px; }
+
+.feature-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 23px;
+    max-width: 1250px;
+    margin: auto;
+}
+
+.feature-card {
+    background: var(--cream);
+    padding: 35px 22px;
+    border-bottom: 3px solid transparent;
+    transition: .35s;
+}
+
+.feature-card:hover {
+    transform: translateY(-9px);
+    border-color: var(--gold);
+    box-shadow: 0 12px 30px rgba(53,16,31,.10);
+}
+
+.feature-icon {
+    width: 70px;
+    height: 70px;
+    background: #f0e4e4;
+    border-radius: 50%;
+    margin: auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 32px;
+}
+
+.feature-card h3 {
+    font-family: 'Playfair Display', serif;
+    color: var(--burgundy);
+    font-size: 20px;
+    margin: 20px 0 12px;
+}
+
+.feature-card p {
+    color: var(--muted);
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+/* FACE RECOGNITION */
+.smart-section {
+    background: var(--burgundy-dark);
+    color: white;
+    padding: 85px 7%;
+}
+
+.smart-container {
+    max-width: 1150px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 55px;
+}
+
+.smart-image img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    border-radius: 5px;
+}
+
+.smart-content h2 {
+    color: white;
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    margin: 15px 0;
+}
+
+.smart-content p {
+    color: #e0d3d7;
+    line-height: 1.9;
+    margin-bottom: 15px;
+}
+
+.smart-content .section-label { color: var(--gold-light); }
+
+/* MISSION */
+.mission {
+    text-align: center;
+    max-width: 900px;
+    margin: auto;
+    padding: 90px 25px;
+}
+
+.mission p {
+    color: var(--muted);
+    line-height: 1.9;
+    font-size: 16px;
+}
+
+/* STATS */
+.stats {
+    background:
+        linear-gradient(rgba(53,16,31,.94), rgba(53,16,31,.94)),
+        url('https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1500&q=80');
+    background-size: cover;
+    background-position: center;
+    padding: 65px 7%;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+    text-align: center;
+    color: white;
+}
+
+.stat h2 {
+    color: var(--gold-light);
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    margin-bottom: 10px;
+}
+
+.stat p { color: #eee; }
+
+/* FOOTER */
+footer {
+    background: #200b14;
+    color: white;
+    padding-top: 55px;
+}
+
+.footer-container {
+    max-width: 1200px;
+    width: 86%;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 55px;
+    padding-bottom: 45px;
+}
+
+.footer-container h3 {
+    color: var(--gold-light);
+    font-family: 'Playfair Display', serif;
+    font-size: 21px;
+    margin-bottom: 20px;
+}
+
+.footer-container p,
+.footer-container a {
+    color: #cfc2c7;
+    line-height: 1.9;
+    font-size: 14px;
+}
+
+.footer-container a {
+    display: block;
+    margin-bottom: 8px;
+    transition: .3s;
+}
+
+.footer-container a:hover { color: var(--gold-light); }
+
+.copyright {
+    border-top: 1px solid rgba(255,255,255,.12);
+    padding: 22px;
+    text-align: center;
+    color: #b9aab0;
+    font-size: 13px;
+}
+
+/* ANIMATION */
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity .7s ease, transform .7s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* RESPONSIVE */
+@media(max-width: 1000px) {
+    header { flex-wrap: wrap; justify-content: center; }
+    nav { gap: 17px; }
+    .feature-container { grid-template-columns: 1fr 1fr; }
+}
+
+@media(max-width: 700px) {
+    header { padding: 17px 15px; }
+    .logo { font-size: 23px; }
+    nav { width: 100%; gap: 13px; }
+    nav a { font-size: 12px; }
+    .about-section,
+    .smart-container { grid-template-columns: 1fr; }
+    .about-section { padding: 65px 25px; gap: 45px; }
+    .about-image img { height: 300px; }
+    .about-image { min-height: 320px; }
+    .smart-image img { height: 280px; }
+    .stats { grid-template-columns: 1fr 1fr; }
+    .footer-container { grid-template-columns: 1fr 1fr; gap: 30px; }
+}
+
+@media(max-width: 480px) {
+    .feature-container,
+    .stats,
+    .footer-container { grid-template-columns: 1fr; }
+    .hero { min-height: 340px; }
+    .hero p { font-size: 14px; }
+    .image-caption { right: 0; }
+}
+</style>
 </head>
 
 <body>
 
-    <!-- ================= NAVBAR ================= -->
+<header>
+    <div class="logo">🏨 Smart Hotel</div>
 
-    <header>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="rooms.html">Rooms</a>
+        <a href="booking.html">Booking</a>
+        <a href="service.html">Services</a>
+        <a href="about.html" class="active">About</a>
+        <a href="contact.html">Contact</a>
+    </nav>
 
-        <div class="logo">
-            🏨 Smart Hotel
+    <a href="login.html" class="login" id="loginLink">Login</a>
+
+    <div class="user-menu" id="userMenu">
+        <button type="button" class="user-avatar" id="userAvatar">U</button>
+        <div class="user-dropdown" id="userDropdown">
+            <div class="user-name" id="userName">User</div>
+            <a href="my_booking.html">My Booking</a>
+            <a href="Booking_History.html">Booking History</a>
+            <button type="button" id="logoutBtn">Logout</button>
         </div>
+    </div>
+</header>
 
-        <nav>
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-content">
+        <small>WELCOME TO SMART HOTEL</small>
+        <h1>Discover Our Story</h1>
+        <p>Where modern technology meets comfort, elegance and exceptional hospitality.</p>
+    </div>
+</section>
 
-            <a href="index.html">
-                Home
-            </a>
-
-            <a href="rooms.html">
-                Rooms
-            </a>
-
-            <a href="booking.html">
-                Booking
-            </a>
-
-            <a href="service.html">
-                Services
-            </a>
-
-            <a href="about.html" class="active">
-                About
-            </a>
-
-            <a href="contact.html">
-                Contact
-            </a>
-
-        </nav>
-
-        <!-- LOGIN -->
-
-        <a
-            href="login.html"
-            class="login"
-            id="loginLink">
-            Login
-        </a>
-
-        <!-- USER PROFILE -->
-
-        <div
-            class="user-menu"
-            id="userMenu">
-
-            <button
-                type="button"
-                class="user-avatar"
-                id="userAvatar">
-                U
-            </button>
-
-            <div
-                class="user-dropdown"
-                id="userDropdown">
-
-                <div
-                    class="user-name"
-                    id="userName">
-                    User
-                </div>
-
-                <a href="my_booking.html">
-                    My Booking
-                </a>
-
-                <button
-                    type="button"
-                    id="logoutBtn">
-                    Logout
-                </button>
-
-            </div>
-
+<!-- ABOUT -->
+<section class="about-section">
+    <div class="about-image reveal">
+        <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1000&q=85" alt="Luxury hotel exterior">
+        <div class="image-caption">
+            <strong>Smart Hotel</strong>
+            <span>Comfort Meets Technology</span>
         </div>
+    </div>
 
-    </header>
-
-    <!-- ================= PAGE BANNER ================= -->
-
-    <section class="page-banner">
-
-        <div>
-
-            <h1>
-                About Us
-            </h1>
-
-            <p>
-                Learn more about Smart Hotel
-            </p>
-
-        </div>
-
-    </section>
-
-    <!-- ================= ABOUT HOTEL ================= -->
-
-    <section class="about-section">
-
-        <div class="about-image">
-
-            <div class="hotel-icon">
-                🏨
-            </div>
-
-        </div>
-
-        <div class="about-content">
-
-            <h2>
-                Welcome to Smart Hotel
-            </h2>
-
-            <p>
-                Smart Hotel is a modern hotel booking and
-                management platform designed to provide
-                guests with a comfortable and convenient
-                hotel experience.
-            </p>
-
-            <p>
-                Our system allows users to search available
-                rooms, check room details, make online
-                bookings and manage their reservations easily.
-            </p>
-
-            <p>
-                The system also helps hotel administrators
-                manage rooms, customers, bookings, payments
-                and hotel services from one centralized
-                platform.
-            </p>
-
-            <a
-                href="rooms.html"
-                class="btn">
-                Explore Our Rooms
-            </a>
-
-        </div>
-
-    </section>
-
-    <!-- ================= FEATURES ================= -->
-
-    <section class="features">
-
-        <h2>
-            What We Offer
-        </h2>
-
-        <div class="feature-container">
-
-            <div class="feature-card">
-
-                <span>🏨</span>
-
-                <h3>
-                    Comfortable Rooms
-                </h3>
-
-                <p>
-                    Clean, comfortable and well-maintained
-                    rooms for every type of guest.
-                </p>
-
-            </div>
-
-            <div class="feature-card">
-
-                <span>📱</span>
-
-                <h3>
-                    Easy Booking
-                </h3>
-
-                <p>
-                    Book your preferred room quickly through
-                    our online booking system.
-                </p>
-
-            </div>
-
-            <div class="feature-card">
-
-                <span>💳</span>
-
-                <h3>
-                    Secure Payment
-                </h3>
-
-                <p>
-                    A secure and convenient payment process
-                    for hotel reservations.
-                </p>
-
-            </div>
-
-            <div class="feature-card">
-
-                <span>👨‍💼</span>
-
-                <h3>
-                    Smart Management
-                </h3>
-
-                <p>
-                    Efficient management of rooms, bookings,
-                    customers and payments.
-                </p>
-
-            </div>
-
-        </div>
-
-    </section>
-
-    <!-- ================= MISSION ================= -->
-
-    <section class="mission">
-
-        <h2>
-            Our Mission
-        </h2>
+    <div class="about-content reveal">
+        <span class="section-label">ABOUT OUR HOTEL</span>
+        <h2 class="section-title">Welcome to Smart Hotel</h2>
 
         <p>
-            Our mission is to make hotel booking simple,
-            fast and reliable. We aim to provide guests
-            with a smooth digital booking experience while
-            helping hotel administrators manage their
-            daily operations efficiently.
+            Smart Hotel is a modern hotel booking and management platform
+            designed to provide guests with a comfortable and convenient
+            hotel experience.
         </p>
 
-    </section>
+        <p>
+            Our platform allows users to explore rooms, check room details,
+            make online reservations and manage their bookings through a
+            simple and user-friendly interface.
+        </p>
 
-    <!-- ================= STATISTICS ================= -->
+        <p>
+            We also integrate face recognition technology to support
+            identity verification during reception check-in, making the
+            hotel experience smarter and more convenient.
+        </p>
 
-    <section class="stats">
+        <a href="rooms.html" class="btn">Explore Our Rooms →</a>
+    </div>
+</section>
 
-        <div class="stat">
+<!-- FEATURES -->
+<section class="features">
+    <div class="features-heading reveal">
+        <span class="section-label">OUR SERVICES</span>
+        <h2 class="section-title">What Makes Us Special</h2>
+    </div>
 
-            <h2>
-                50+
-            </h2>
+    <div class="feature-container">
+        <div class="feature-card reveal">
+            <div class="feature-icon">🏨</div>
+            <h3>Comfortable Rooms</h3>
+            <p>Clean, comfortable and well-maintained rooms for different guest requirements.</p>
+        </div>
 
+        <div class="feature-card reveal">
+            <div class="feature-icon">📱</div>
+            <h3>Easy Booking</h3>
+            <p>Explore room options and manage your hotel reservations online with ease.</p>
+        </div>
+
+        <div class="feature-card reveal">
+            <div class="feature-icon">🔐</div>
+            <h3>Face Recognition</h3>
+            <p>Face verification technology supports guest identity checks during check-in.</p>
+        </div>
+
+        <div class="feature-card reveal">
+            <div class="feature-icon">💼</div>
+            <h3>Smart Management</h3>
+            <p>A centralized platform for managing rooms, guests, bookings and payments.</p>
+        </div>
+    </div>
+</section>
+
+<!-- SMART TECHNOLOGY -->
+<section class="smart-section">
+    <div class="smart-container">
+        <div class="smart-image reveal">
+            <img src="https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&fit=crop&w=1000&q=85" alt="Modern hotel reception">
+        </div>
+
+        <div class="smart-content reveal">
+            <span class="section-label">SMART TECHNOLOGY</span>
+            <h2>A Smarter Way to Stay</h2>
             <p>
-                Rooms
+                Smart Hotel combines a digital booking experience with
+                face recognition technology to support guest verification.
             </p>
-
-        </div>
-
-        <div class="stat">
-
-            <h2>
-                1000+
-            </h2>
-
             <p>
-                Happy Guests
+                Guests can reserve rooms online. At reception, staff can
+                verify guest identity and proceed with room allotment
+                according to the booking.
             </p>
-
+            <a href="booking.html" class="btn">Book Your Stay →</a>
         </div>
+    </div>
+</section>
 
-        <div class="stat">
+<!-- MISSION -->
+<section class="mission reveal">
+    <span class="section-label">OUR PURPOSE</span>
+    <h2 class="section-title">Our Mission</h2>
+    <p>
+        Our mission is to make hotel booking simple, fast and reliable.
+        We aim to provide guests with a smooth digital booking experience
+        while helping hotel administrators manage their daily operations
+        efficiently through modern technology and smart solutions.
+    </p>
+</section>
 
-            <h2>
-                24/7
-            </h2>
+<!-- STATS -->
+<section class="stats">
+    <div class="stat reveal">
+        <h2>50+</h2>
+        <p>Rooms</p>
+    </div>
+    <div class="stat reveal">
+        <h2>24/7</h2>
+        <p>Online Booking Access</p>
+    </div>
+    <div class="stat reveal">
+        <h2>Smart</h2>
+        <p>Face Verification</p>
+    </div>
+    <div class="stat reveal">
+        <h2>100%</h2>
+        <p>Digital Experience</p>
+    </div>
+</section>
 
+<!-- FOOTER -->
+<footer>
+    <div class="footer-container">
+        <div>
+            <h3>🏨 Smart Hotel Booking</h3>
             <p>
-                Customer Support
+                Smart Hotel Booking and Management System
+                for convenient digital reservations and
+                smart guest verification.
             </p>
-
         </div>
 
-        <div class="stat">
-
-            <h2>
-                5★
-            </h2>
-
-            <p>
-                Hotel Experience
-            </p>
-
+        <div>
+            <h3>Quick Links</h3>
+            <a href="index.html">Home</a>
+            <a href="rooms.html">Rooms</a>
+            <a href="booking.html">Booking</a>
+            <a href="service.html">Services</a>
+            <a href="about.html">About Us</a>
+            <a href="my_booking.html">My Booking</a>
         </div>
 
-    </section>
-
-    <!-- ================= FOOTER ================= -->
-
-    <footer>
-
-        <div class="footer-container">
-
-            <div>
-
-                <h3>
-                    🏨 Smart Hotel Booking
-                </h3>
-
-                <p>
-                    Smart Hotel Booking Management System
-                    for easy and secure hotel reservations.
-                </p>
-
-            </div>
-
-            <div>
-
-                <h3>
-                    Quick Links
-                </h3>
-
-                <a href="index.html">
-                    Home
-                </a>
-
-                <a href="rooms.html">
-                    Rooms
-                </a>
-
-                <a href="booking.html">
-                    Booking
-                </a>
-
-                <a href="service.html">
-                    Services
-                </a>
-
-                <a href="my_booking.html">
-                    My Booking
-                </a>
-
-            </div>
-
-            <div>
-
-                <h3>
-                    Contact
-                </h3>
-
-                <p>
-                    Email: smarthotel@gmail.com
-                </p>
-
-                <p>
-                    Phone: +91 1800-123-4567
-                </p>
-
-                <p>
-                    Asansol, West Bengal
-                </p>
-
-            </div>
-
+        <div>
+            <h3>Contact Us</h3>
+            <p>Email: smarthotel@gmail.com</p>
+            <p>Phone: +91 1800-123-4567</p>
+            <p>Asansol, West Bengal</p>
         </div>
-
-        <div class="copyright">
-
-            © 2026 Smart Hotel. All Rights Reserved.
-
-        </div>
-
-    </footer>
-
-    <!-- ================= JAVASCRIPT ================= -->
-
-    <script>
-
-        /* ================= USER PROFILE ================= */
-
-        document.addEventListener(
-            "DOMContentLoaded",
-            function() {
-
-                const currentUserJSON =
-                    localStorage.getItem(
-                        "currentUser"
-                    );
-
-                const loginLink =
-                    document.getElementById(
-                        "loginLink"
-                    );
-
-                const userMenu =
-                    document.getElementById(
-                        "userMenu"
-                    );
-
-                const userAvatar =
-                    document.getElementById(
-                        "userAvatar"
-                    );
-
-                const userName =
-                    document.getElementById(
-                        "userName"
-                    );
-
-                const userDropdown =
-                    document.getElementById(
-                        "userDropdown"
-                    );
-
-                const logoutBtn =
-                    document.getElementById(
-                        "logoutBtn"
-                    );
-
-
-                /* NOT LOGGED IN */
-
-                if (!currentUserJSON) {
-
-                    loginLink.style.display =
-                        "inline-block";
-
-                    userMenu.style.display =
-                        "none";
-
-                    return;
-                }
-
-
-                let currentUser;
-
-                try {
-
-                    currentUser =
-                        JSON.parse(
-                            currentUserJSON
-                        );
-
-                } catch (error) {
-
-                    localStorage.removeItem(
-                        "currentUser"
-                    );
-
-                    loginLink.style.display =
-                        "inline-block";
-
-                    userMenu.style.display =
-                        "none";
-
-                    return;
-                }
-
-
-                /* LOGGED IN */
-
-                loginLink.style.display =
-                    "none";
-
-                userMenu.style.display =
-                    "block";
-
-
-                const fullName =
-                    currentUser.full_name ||
-                    currentUser.username ||
-                    "User";
-
-
-                userName.textContent =
-                    fullName;
-
-
-                /* Create initials */
-
-                const nameParts =
-                    fullName
-                        .trim()
-                        .split(/\s+/);
-
-
-                let initials = "";
-
-
-                if (nameParts.length >= 2) {
-
-                    initials =
-                        nameParts[0].charAt(0) +
-                        nameParts[1].charAt(0);
-
-                } else {
-
-                    initials =
-                        fullName.substring(
-                            0,
-                            2
-                        );
-
-                }
-
-
-                userAvatar.textContent =
-                    initials.toUpperCase();
-
-
-                /* OPEN DROPDOWN */
-
-                userAvatar.addEventListener(
-                    "click",
-                    function(event) {
-
-                        event.stopPropagation();
-
-                        userDropdown.classList.toggle(
-                            "show"
-                        );
-
-                    }
-                );
-
-
-                /* CLOSE DROPDOWN */
-
-                document.addEventListener(
-                    "click",
-                    function(event) {
-
-                        if (
-                            !userMenu.contains(
-                                event.target
-                            )
-                        ) {
-
-                            userDropdown.classList.remove(
-                                "show"
-                            );
-
-                        }
-
-                    }
-                );
-
-
-                /* LOGOUT */
-
-                logoutBtn.addEventListener(
-                    "click",
-                    function() {
-
-                        localStorage.removeItem(
-                            "currentUser"
-                        );
-
-                        window.location.href =
-                            "login.html";
-
-                    }
-                );
-
+    </div>
+
+    <div class="copyright">
+        © 2026 Smart Hotel. All Rights Reserved.
+    </div>
+</footer>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+
+    const loginLink = document.getElementById("loginLink");
+    const userMenu = document.getElementById("userMenu");
+    const userAvatar = document.getElementById("userAvatar");
+    const userName = document.getElementById("userName");
+    const userDropdown = document.getElementById("userDropdown");
+    const logoutBtn = document.getElementById("logoutBtn");
+
+    let currentUser = null;
+
+    try {
+        const savedUser = localStorage.getItem("currentUser");
+        currentUser = savedUser ? JSON.parse(savedUser) : null;
+    } catch (error) {
+        localStorage.removeItem("currentUser");
+    }
+
+    if (currentUser && typeof currentUser === "object") {
+        loginLink.style.display = "none";
+        userMenu.style.display = "block";
+
+        const fullName =
+            currentUser.full_name ||
+            currentUser.username ||
+            "User";
+
+        userName.textContent = fullName;
+
+        const nameParts = fullName.trim().split(/\s+/);
+        const initials = nameParts.length > 1
+            ? nameParts[0][0] + nameParts[1][0]
+            : fullName.substring(0, 2);
+
+        userAvatar.textContent = initials.toUpperCase();
+
+        userAvatar.addEventListener("click", function(event) {
+            event.stopPropagation();
+            userDropdown.classList.toggle("show");
+        });
+
+        document.addEventListener("click", function(event) {
+            if (!userMenu.contains(event.target)) {
+                userDropdown.classList.remove("show");
             }
-        );
+        });
 
-    </script>
+        document.addEventListener("keydown", function(event) {
+            if (event.key === "Escape") {
+                userDropdown.classList.remove("show");
+            }
+        });
+
+    } else {
+        loginLink.style.display = "inline-block";
+        userMenu.style.display = "none";
+    }
+
+    logoutBtn.addEventListener("click", function() {
+        localStorage.removeItem("currentUser");
+        window.location.href = "login.html";
+    });
+
+    // Scroll reveal animation
+    const revealElements = document.querySelectorAll(".reveal");
+
+    if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(function(entry) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("visible");
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12 });
+
+        revealElements.forEach(function(element) {
+            observer.observe(element);
+        });
+    } else {
+        revealElements.forEach(function(element) {
+            element.classList.add("visible");
+        });
+    }
+});
+</script>
 
 </body>
 </html>

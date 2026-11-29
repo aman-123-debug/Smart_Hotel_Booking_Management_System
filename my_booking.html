@@ -10,78 +10,102 @@
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: Arial, sans-serif;
+            font-family: "Segoe UI", Arial, sans-serif;
         }
 
         body {
-            background: #f5f7fa;
-            color: #333;
+            background: #faf6f1;
+            color: #34232a;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
         }
 
-        /* ================= NAVBAR ================= */
-
+        /* NAVBAR - matching index.html */
         .navbar {
-            background: #1e3a5f;
-            padding: 18px 7%;
+            background: #2b0d1b;
+            padding: 14px 7%;
+            min-height: 64px;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 24px;
         }
 
         .logo {
-            color: white;
-            font-size: 25px;
+            color: #f2dfc3;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 23px;
             font-weight: bold;
+            letter-spacing: .4px;
+            white-space: nowrap;
         }
 
         .nav-links {
             display: flex;
-            gap: 24px;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 25px;
             flex-wrap: wrap;
         }
 
         .nav-links a {
-            color: white;
+            color: #f8eee5;
             text-decoration: none;
-            font-size: 15px;
+            font-size: 13px;
+            font-weight: 600;
+            transition: color .2s ease;
         }
 
-        .nav-links a:hover {
-            color: #ffd166;
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #e8c58e;
         }
 
-        /* ================= PAGE ================= */
+        .nav-links a:last-child {
+            border: 1px solid #c9a36d;
+            border-radius: 24px;
+            padding: 8px 18px;
+        }
 
+        .nav-links a:last-child:hover {
+            background: #c9a36d;
+            color: #2b0d1b;
+        }
+
+        /* PAGE */
         .container {
-            width: 90%;
-            max-width: 1050px;
-            margin: 45px auto;
-            min-height: 500px;
+            width: min(90%, 1050px);
+            margin: 58px auto 70px;
+            flex: 1;
         }
 
         .page-title {
             text-align: center;
-            margin-bottom: 30px;
+            margin-bottom: 32px;
         }
 
         .page-title h1 {
-            color: #1e3a5f;
-            font-size: 36px;
-            margin-bottom: 8px;
+            color: #4a1429;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: clamp(30px, 4vw, 40px);
+            margin-bottom: 10px;
         }
 
         .page-title p {
-            color: #777;
-            font-size: 15px;
+            color: #806d70;
+            font-size: 14px;
+            line-height: 1.6;
         }
 
-        /* ================= BOOKING CARD ================= */
-
-        .booking-card {
-            background: white;
-            border-radius: 12px;
-            padding: 30px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        /* BOOKING CARD */
+        .booking-card,
+        .empty-box {
+            background: #fffdfb;
+            border: 1px solid #eee2d7;
+            border-radius: 16px;
+            padding: 34px;
+            box-shadow: 0 15px 40px rgba(54, 20, 34, .10);
         }
 
         .booking-top {
@@ -89,76 +113,80 @@
             justify-content: space-between;
             align-items: center;
             gap: 20px;
-            border-bottom: 1px solid #ddd;
-            padding-bottom: 18px;
+            border-bottom: 1px solid #eaded4;
+            padding-bottom: 20px;
             margin-bottom: 25px;
         }
 
         .booking-top h2 {
-            color: #1e3a5f;
-            font-size: 25px;
-            margin-bottom: 6px;
+            color: #4a1429;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 26px;
+            margin-bottom: 7px;
         }
 
         .booking-id {
-            color: #777;
-            font-size: 14px;
+            color: #927e7d;
+            font-size: 13px;
         }
 
         .status {
-            padding: 9px 15px;
-            border-radius: 20px;
-            font-size: 13px;
-            font-weight: bold;
+            padding: 9px 16px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: .3px;
             white-space: nowrap;
         }
 
         .status-confirmed {
-            background: #e8f7ed;
-            color: #198754;
+            background: #edf5e9;
+            color: #47733e;
         }
 
         .status-cancelled {
-            background: #fdeaea;
-            color: #c62828;
+            background: #f8e9e9;
+            color: #a33c45;
         }
 
-        /* ================= DETAILS ================= */
-
+        /* DETAILS */
         .details-grid {
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 17px;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
         }
 
         .detail-box {
-            background: #f8fafc;
-            border: 1px solid #e6e9ee;
-            border-radius: 8px;
-            padding: 16px;
+            background: #fbf7f2;
+            border: 1px solid #eee3d9;
+            border-radius: 10px;
+            padding: 17px 18px;
         }
 
         .detail-box .label {
             display: block;
-            color: #777;
-            font-size: 13px;
-            margin-bottom: 6px;
+            color: #927e7d;
+            font-size: 12px;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: .7px;
+            font-weight: 700;
         }
 
         .detail-box .value {
-            color: #1e3a5f;
-            font-size: 16px;
-            font-weight: bold;
+            color: #4a1429;
+            font-size: 15px;
+            font-weight: 700;
             word-break: break-word;
         }
 
-        /* ================= AMOUNT ================= */
-
+        /* AMOUNT */
         .amount-box {
             margin-top: 24px;
-            background: #eef3f8;
-            border-radius: 8px;
-            padding: 20px;
+            background: #f4e9dc;
+            border: 1px solid #ead7c1;
+            border-radius: 10px;
+            padding: 21px 23px;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -166,20 +194,21 @@
         }
 
         .amount-box span {
-            color: #555;
-            font-size: 16px;
+            color: #6f5558;
+            font-size: 15px;
+            font-weight: 600;
         }
 
         .amount-box strong {
-            color: #1e3a5f;
-            font-size: 27px;
+            color: #4a1429;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 28px;
         }
 
-        /* ================= ACTIONS ================= */
-
+        /* BUTTONS */
         .actions {
             display: flex;
-            gap: 12px;
+            gap: 13px;
             margin-top: 25px;
             flex-wrap: wrap;
         }
@@ -188,102 +217,122 @@
         .rooms-btn {
             flex: 1;
             min-width: 190px;
-            padding: 13px 18px;
-            border-radius: 7px;
-            font-size: 16px;
-            font-weight: bold;
+            padding: 14px 20px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 700;
             text-align: center;
             cursor: pointer;
             text-decoration: none;
+            transition: .2s ease;
         }
 
         .cancel-btn {
-            border: none;
-            background: #c62828;
-            color: white;
+            border: 1px solid #a63c47;
+            background: #fff;
+            color: #a63c47;
         }
 
         .cancel-btn:hover {
-            background: #a91f1f;
+            background: #a63c47;
+            color: #fff;
         }
 
         .cancel-btn:disabled {
-            opacity: 0.7;
+            opacity: .7;
             cursor: not-allowed;
         }
 
         .rooms-btn {
-            background: #1e3a5f;
-            color: white;
+            display: inline-block;
+            background: #c9a36d;
+            border: 1px solid #c9a36d;
+            color: #2b0d1b;
         }
 
         .rooms-btn:hover {
-            background: #162d49;
+            background: #b58b54;
+            border-color: #b58b54;
+            transform: translateY(-1px);
         }
 
-        /* ================= MESSAGES ================= */
-
+        /* MESSAGES */
         .message {
             display: none;
             margin-top: 20px;
             padding: 14px 16px;
-            border-radius: 7px;
+            border-radius: 8px;
             text-align: center;
-            font-weight: bold;
+            font-weight: 600;
             line-height: 1.5;
+            font-size: 14px;
         }
 
         .success-message {
-            background: #e8f5e9;
-            color: #2e7d32;
+            background: #edf5e9;
+            color: #47733e;
+            border: 1px solid #d8e8d1;
         }
 
         .error-message {
-            background: #fdeaea;
-            color: #c62828;
+            background: #f8e9e9;
+            color: #a33c45;
+            border: 1px solid #efd2d2;
         }
 
-        /* ================= EMPTY ================= */
-
+        /* EMPTY / CANCELLED STATE */
         .empty-box {
             display: none;
-            background: white;
-            padding: 40px 25px;
-            border-radius: 12px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
             text-align: center;
+            padding: 48px 28px;
         }
 
         .empty-box h2 {
-            color: #1e3a5f;
-            margin-bottom: 10px;
+            color: #4a1429;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 28px;
+            margin-bottom: 12px;
         }
 
         .empty-box p {
-            color: #777;
-            margin-bottom: 20px;
+            color: #806d70;
+            margin-bottom: 24px;
+            line-height: 1.6;
         }
 
-        /* ================= FOOTER ================= */
+        .empty-box .rooms-btn {
+            min-width: 170px;
+        }
 
+        /* FOOTER */
         footer {
-            background: #1e3a5f;
-            color: white;
+            background: #2b0d1b;
+            color: #f2dfc3;
             text-align: center;
-            padding: 22px;
-            margin-top: 60px;
+            padding: 20px;
+            margin-top: auto;
+            font-size: 13px;
         }
-
-        /* ================= RESPONSIVE ================= */
 
         @media (max-width: 720px) {
             .navbar {
                 flex-direction: column;
-                gap: 15px;
+                padding: 16px 5%;
+                gap: 14px;
             }
 
             .nav-links {
                 justify-content: center;
+                gap: 14px 18px;
+            }
+
+            .container {
+                margin: 38px auto 50px;
+            }
+
+            .booking-card,
+            .empty-box {
+                padding: 24px 18px;
             }
 
             .details-grid {
@@ -300,6 +349,29 @@
                 align-items: flex-start;
             }
         }
+
+        @media (max-width: 420px) {
+            .logo {
+                font-size: 21px;
+            }
+
+            .nav-links {
+                gap: 12px;
+            }
+
+            .nav-links a {
+                font-size: 12px;
+            }
+
+            .actions {
+                flex-direction: column;
+            }
+
+            .cancel-btn,
+            .rooms-btn {
+                width: 100%;
+            }
+        }
     </style>
 </head>
 
@@ -309,17 +381,15 @@
 
     <nav class="navbar">
 
-        <div class="logo">
-            SMART HOTEL BOOKING
-        </div>
+        <div class="logo">SMART HOTEL</div>
 
         <div class="nav-links">
             <a href="home.html">Home</a>
             <a href="rooms.html">Rooms</a>
             <a href="booking.html">Booking</a>
-            <a href="my_booking.html">My Booking</a>
             <a href="about.html">About</a>
             <a href="contact.html">Contact</a>
+            <a href="service.html">Service</a>
             <a href="login.html">Login</a>
         </div>
 
